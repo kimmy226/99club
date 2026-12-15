@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>政大 EMBA 九九社</title>
+<meta name="theme-color" content="#13233f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="九九社">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 九九社自己的 App：熱血、團結、像社團旗幟一樣有辨識度
+   IDEA: 社旗與號碼布——沿用簡報的深藍底、橘色「99」、斜線條紋
+   PICTURE: 手機 App 本身；首頁是一面深藍社旗，上面一個大大的橘色 99
+   COLOUR and TYPE: 社團品牌色 深藍 #13233f、九九橘 #f07c1a、奶茶 #f8dcc0；Barlow Condensed 斜體數字 + Noto Sans TC
+   LAYOUT: 手機寬度單欄、底部分頁列；桌面置中成一支手機 */
+:root{color-scheme:light dark;--bg:light-dark(#e9e6e1,#070d18);--app:light-dark(#ffffff,#101b30);--ink:light-dark(#13233f,#f3efe9);--mute:light-dark(#5f6878,#a8b0be);--line:light-dark(#e6e2dc,#24314a);--navy:#13233f;--or:#f07c1a;--or2:light-dark(#fdebd9,#3a2410);--cream:#f8dcc0;--soft:light-dark(#f7f4ef,#17243d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-weight:800;font-style:italic;letter-spacing:.01em}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.tag{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.phone{max-width:430px;margin:0 auto;min-height:100vh;background:var(--app);position:relative;display:flex;flex-direction:column}
+.phone>.view.on{flex:1}
+@media(min-width:600px){.phone{margin:24px auto;min-height:calc(100vh - 48px);border-radius:28px;box-shadow:0 20px 60px rgb(0 0 0/.22);overflow:clip}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--app);z-index:5}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:15px}
+.brand .mini{background:var(--or);color:#fff;border-radius:6px;padding:1px 7px;font-size:21px;line-height:1.15}
+.bell{position:relative;width:40px;height:40px;display:grid;place-items:center;color:var(--ink)}
+.bell svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bell i{position:absolute;top:6px;right:7px;width:10px;height:10px;border-radius:50%;background:var(--or);border:2px solid var(--app)}
+.bell i.off{display:none}
+.brand{white-space:nowrap}
+@media(max-width:380px){.brand .t{display:none}}
+.role{display:flex;background:var(--soft);border-radius:99px;padding:3px;flex:none}
+.role button{border:0;background:none;border-radius:99px;padding:6px 12px;font-size:13px;min-height:32px}
+.role button[aria-pressed=true]{background:var(--navy);color:#fff}
+.view{padding:18px;display:none}.view.on{display:block}
+.note{font-size:13px;color:var(--mute);background:var(--soft);border-radius:10px;padding:8px 12px;margin-bottom:14px}
+h2{font-size:21px;margin:24px 0 10px}
+.btn{border:0;border-radius:12px;background:var(--or);color:#fff;font-weight:700;min-height:44px;padding:10px 16px}
+.btn.ghost{background:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.done{background:var(--navy);color:#fff}
+.ok{display:none;background:var(--or2);border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;flex:1 1 120px}
+.bar i{display:block;height:100%;background:var(--or);border-radius:99px}
+.staffonly{display:none}.staff .staffonly{display:block}
+</style>
+<div class="phone">
+<header class="top">
+  <div class="brand"><span class="mini num">99</span><span class="t">NCCU EMBA 99 CLUB</span></div>
+  <div style="display:flex;gap:6px;align-items:center"><button type="button" class="chip" id="me-chip">我是誰？</button><a href="#news" class="bell" aria-label="公告"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="dot"></i></a>
+  <div class="role" role="group" aria-label="切換身分">
+    <button id="r-mem" aria-pressed="true">社員</button>
+    <button id="r-staff" aria-pressed="false">幹部</button>
+  </div></div>
+</header>
+<div class="demo" id="demo" hidden>示範模式：資料不會存檔。部署後在程式第一行填入後台網址就會變成正式版。</div>
+<div class="loading" id="loading" hidden>讀取最新資料中…</div>
+<style>
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:4px 10px;font-size:13px;min-height:32px;max-width:7em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.demo,.loading{font-size:13px;text-align:center;padding:6px 12px;background:var(--or2);color:var(--ink)}
+.loading{background:var(--soft)}
+.modal{position:fixed;inset:0;background:rgb(10 18 32/.55);z-index:50;display:grid;place-items:end center}
+.sheet2{background:var(--app);width:100%;max-width:430px;max-height:86vh;border-radius:20px 20px 0 0;padding:18px;display:grid;gap:10px;grid-template-rows:auto auto minmax(0,1fr) auto;box-shadow:0 -10px 40px rgb(0 0 0/.25)}
+@media(min-width:600px){.modal{place-items:center}.sheet2{border-radius:20px}}
+.sheet2 h3{font-size:20px}
+.sheet2 input{border:1px solid var(--line);background:var(--app);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px;width:100%}
+.nmlist{overflow:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding:2px}
+.nm{border:2px solid var(--line);background:none;border-radius:99px;padding:6px 14px;min-height:40px;font-size:15px}
+.nm:hover{border-color:var(--or)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;font-size:15px;max-width:min(92vw,400px);z-index:60;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#b3261e}
+</style>
+<div class="modal" id="who" hidden><div class="sheet2" role="dialog" aria-modal="true" aria-labelledby="who-h">
+  <div class="row" style="margin:0"><h3 id="who-h">我是誰？</h3><button type="button" class="lnk" id="who-x">關閉</button></div>
+  <input id="who-q" placeholder="搜尋你在團練接龍用的名字" aria-label="搜尋名字">
+  <div class="nmlist" id="who-list"></div>
+  <button type="button" class="btn ghost" id="who-new">我不在名單上，我是新朋友</button>
+</div></div>
+<div class="modal" id="pw" hidden><form class="sheet2" id="pw-f" role="dialog" aria-modal="true" aria-labelledby="pw-h" style="grid-template-rows:auto">
+  <div class="row" style="margin:0"><h3 id="pw-h">幹部登入</h3><button type="button" class="lnk" id="pw-x">關閉</button></div>
+  <label class="tag" for="pw-in">請輸入幹部密碼（向社長索取）</label>
+  <input id="pw-in" type="password" autocomplete="current-password" required>
+  <button class="btn" type="submit">進入幹部模式</button>
+</form></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+.flag{position:relative;background:var(--navy);color:#fff;border-radius:18px;padding:20px 20px 22px;overflow:hidden}
+.flag .big{font-size:170px;line-height:.8;display:block;color:var(--or);margin:6px 0 4px}
+.flag .sub{display:flex;justify-content:space-between;font-weight:700;font-size:13px;color:var(--cream)}
+.flag h1{font-size:28px}
+.flag p{margin:6px 0 0;color:var(--cream);font-size:15px}
+.slash{position:absolute;right:-10px;top:60px;width:120px;height:16px;background:repeating-linear-gradient(115deg,var(--cream) 0 8px,transparent 8px 14px);opacity:.9}
+.slash.b{top:auto;bottom:24px;right:auto;left:-10px;width:120px}
+.motto{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.motto span{background:var(--or2);color:var(--ink);border-radius:99px;padding:4px 11px;font-size:14px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0}
+.stat{background:var(--soft);border-radius:12px;padding:10px 12px}
+.stat b{font-size:30px;display:block;line-height:1;color:var(--or)}
+.stat span{font-size:13px;color:var(--mute)}
+.gx{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:15px}.gx b{display:block}.gx span{font-size:14px;color:var(--mute)}
+.coach{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.coach .av{width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--or);display:grid;place-items:center;font-size:30px}
+.coach ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pc{border-radius:14px;padding:12px;background:var(--soft);border-top:4px solid var(--or)}
+.pc b{display:block;font-size:30px;line-height:1.05;color:var(--ink)}
+.pc small{display:block;font-size:13px;color:var(--mute)}
+.form{background:var(--soft);border-radius:16px;padding:16px;display:grid;gap:10px}
+.form label{font-size:14px;font-weight:700;display:grid;gap:4px}
+.who{border:0;margin:0;padding:0;display:grid;gap:6px}
+.who legend{font-size:14px;font-weight:700;margin-bottom:4px;padding:0}
+.form label.opt{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;background:var(--app);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px}
+.form label.opt:has(input:checked){border-color:var(--or);background:var(--or2)}
+.opt input{width:20px;height:20px;accent-color:var(--or)}
+[hidden]{display:none!important}
+.form input,.form select{border:1px solid var(--line);background:var(--app);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+.join{text-align:center;margin:26px 0 6px}
+.join b{display:block;font-size:24px}
+.join span{font-size:28px;font-weight:900;color:var(--or)}
+</style>
+<section class="view" id="v-home">
+  <a href="#news" class="pin" id="pin"></a>
+  <div class="flag">
+    <div class="slash"></div>
+    <div class="sub"><span>2016 成立</span><span>第11屆</span></div>
+    <span class="big num">99</span>
+    <h1>加入九九社，<br>我們一起運動久久。</h1>
+    <p>以跑步凝聚政大 EMBA 校友、推廣健康，也歡迎非 EMBA 的跑友一起來。</p>
+  </div>
+  <div class="motto"><span>健康九九</span><span>快樂九九</span><span>青春九九</span><span>友誼九九</span><span>幸福九九</span></div>
+  <div class="stats">
+    <div class="stat"><b class="num" id="st-mem">0</b><span>本屆社員</span></div>
+    <div class="stat"><b class="num" id="st-run">0</b><span>已辦團練</span></div>
+    <div class="stat"><b class="num" id="st-glory">0</b><span>99之光</span></div>
+  </div>
+
+  <h2>常態團練</h2>
+  <div class="card">
+    <div class="row" style="margin:0"><b class="num" style="font-size:30px">每週三 19:00–21:00</b></div>
+    <div>台北田徑場、暖身場（依課程內容調整場地）</div>
+    <div class="tag">另有不定期週日約跑</div>
+    <div class="gx"><b>戈22 挑戰隊隊員也歡迎一起練</b><span>戈壁隊週六固定團練，週三可以來九九社補一堂教練課。</span></div>
+  </div>
+  <style>
+  .dh{background:var(--cream);color:var(--navy);border-radius:18px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;align-items:center;text-decoration:none;margin:18px 0 14px}
+  .dh h3{font-size:22px}.dh p{margin:6px 0 0;font-size:14px}.dh .go{font-weight:700;color:var(--or);font-size:14px;margin-top:8px;display:block}
+  .dh svg{width:110px;height:90px}
+  </style>
+  <a href="#douhua" class="dh"><div><span class="tag" style="color:#7a5a3a">每週三團練後 20:40–20:50</span><h3>一碗豆花，一個故事</h3><p>豆花講堂：團練後留十分鐘，聽學長姐分享跑道內外的故事。</p><span class="go">報名講者、認養豆花 →</span></div>
+  <svg viewBox="0 0 110 90" aria-hidden="true"><ellipse cx="55" cy="80" rx="42" ry="6" fill="#13233f" opacity=".18"/><path d="M12 40h86c0 26-19 40-43 40S12 66 12 40z" fill="#13233f"/><path d="M12 40h86" stroke="#f07c1a" stroke-width="4"/><ellipse cx="55" cy="40" rx="43" ry="9" fill="#fff7ec"/><ellipse cx="55" cy="39" rx="36" ry="6" fill="#f3e2c3"/><circle cx="42" cy="38" r="3.5" fill="#c98a3c"/><circle cx="58" cy="40" r="3.5" fill="#c98a3c"/><circle cx="68" cy="37" r="3" fill="#c98a3c"/><path d="M78 20l14-14" stroke="#f07c1a" stroke-width="5" stroke-linecap="round"/><path d="M40 22c-4-6 4-8 0-14M54 20c-4-6 4-8 0-14" stroke="#13233f" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/></svg></a>
+  <a href="#capsule" class="pin" style="border-left-color:var(--or)"><b>2027 九九時光膠囊</b><span>今天種下一個夢想，明年一起見證成長</span></a>
+  <a href="#wish" class="pin" style="border-left-color:var(--navy)"><b>社員許願池</b><span>想跑哪場比賽、想辦什麼活動？來許個願</span></a>
+  <div class="card coach">
+    <div class="av num">陳</div>
+    <div><b>陳孟欣 教練</b><span class="tag">｜常態課程</span>
+      <ul><li>2001 全運會 1500m 破大會紀錄（3'56"）</li><li>2002 全國田徑錦標賽 1500m 金牌</li><li>2012 政大 EMBA 戈壁代表隊體適能教練</li><li>2017 指導學生獲全中運中長距離冠、亞軍</li></ul></div>
+  </div>
+
+  <style>
+  .road{position:relative;margin:4px 0 0;padding-left:30px}
+  .road::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:4px;border-radius:4px;background:linear-gradient(var(--navy),var(--or))}
+  .rs{position:relative;padding:6px 0 12px}
+  .rs::before{content:"";position:absolute;left:-26px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--app);border:4px solid var(--navy)}
+  .rs.end::before{border-color:var(--or);background:var(--or)}
+  .rs b{display:block;font-size:17px}
+  .rs span{font-size:14px;color:var(--mute)}
+  .gobi{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;text-decoration:none;margin-top:4px}
+  .gobi small{display:block;color:var(--cream);font-size:13px}
+  .gobi .go{color:var(--or);font-weight:700;white-space:nowrap}
+  </style>
+  <h2>從九九社，跑向更遠</h2>
+  <p style="margin:-4px 0 10px;font-size:15px">不論是剛開始跑，還是已經跑了很多年，都能在這裡找到一起練的夥伴。想挑戰更大的目標時，我們也陪你一起準備。</p>
+  <div class="road">
+    <div class="rs"><b>加入九九社</b><span>每週三團練，依自己的程度開始</span></div>
+    <div class="rs"><b>累積里程與賽事經驗</b><span>從 10K、半馬到全馬，社團一起報名一起跑</span></div>
+    <div class="rs end"><b>挑戰更大的目標</b><span>例如政大 EMBA 的經典賽事：戈壁挑戰賽</span></div>
+  </div>
+  <a class="gobi" href="https://nccugobi2026.github.io/gobi22/" target="_blank" rel="noopener"><span><b>政大 EMBA 戈22 挑戰隊</b><small>海選 2027/2/20｜10 月戈壁挑戰賽</small></span><span class="go">看挑戰隊 →</span></a>
+
+  <style>
+  .bens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bn{border-radius:14px;padding:12px;background:var(--soft);display:grid;gap:2px;align-content:start;border-left:4px solid var(--or)}
+  .bn.nv{border-left-color:var(--navy)}
+  .bn b{font-size:16px}
+  .bn .v{font-family:"Barlow Condensed","Noto Sans TC";font-style:italic;font-weight:800;font-size:22px;color:var(--or);line-height:1.1}
+  .bn span{font-size:13px;color:var(--mute)}
+  .bn.wide{grid-column:1/-1}
+  .bn a{color:var(--or);font-size:13px;font-weight:700}
+  </style>
+  <h2>加入九九社，你會得到</h2>
+  <div class="bens">
+    <div class="bn"><b>入社禮</b><span class="v">毛巾衣＋社團跑衣</span><span>新社員專屬，穿上就是九九人</span></div>
+    <div class="bn"><b>專業教練課</b><span class="v">每週三</span><span>陳孟欣教練實體課，加每週線上課表</span></div>
+    <div class="bn"><b>社員價</b><span class="v">單次 $200</span><span>非社員 $300，社員每次都省</span></div>
+    <div class="bn"><b>校園馬交通補助</b><span class="v">社團補助</span><span>代表政大參加全國 EMBA 馬拉松接力，交通費依當年狀況補助</span></div>
+    <div class="bn wide"><b>99之光獎勵</b><span class="v">最高 $600</span><span>總排名獲獎 $500、分組獲獎 $300，穿社服上頒獎台再加碼 $100；首半馬、首全馬、首超馬、首鐵人完賽公開表揚。<a href="#hall">看 99之光 →</a></span></div>
+    <div class="bn nv"><b>豆花講堂</b><span class="v">每週三 20:40</span><span>跑完吃豆花，聽學長姐的故事</span></div>
+    <div class="bn nv"><b>賽事組隊</b><span class="v">一起報名</span><span>山羚羊越野、廈門接力（落地招待）；臺北馬視當年名額狀況</span></div>
+    <div class="bn nv"><b>年度尾牙</b><span class="v">社員免費</span><span>見證社長交接、摸彩、才藝表演</span></div>
+    <div class="bn nv"><b>會員卡優惠</b><span class="v">學長姐品牌</span><span>出示 App 會員卡享社員優惠。<a href="#shop">看好物 →</a></span></div>
+  </div>
+
+  <h2>入社會員費＋年度訓練費</h2>
+  <div class="price">
+    <div class="pc"><small>新社員入社費</small><b class="num">$3,500</b><small>續會年費 $2,000｜EMBA 與非 EMBA 同價</small></div>
+    <div class="pc"><small>訓練費｜年繳</small><b class="num">$6,000</b><small>早鳥預繳 95 折，只要 $5,700</small></div>
+    <div class="pc"><small>訓練費｜雙月</small><b class="num">$1,000</b><small>兩個月繳一次</small></div>
+    <div class="pc"><small>單次體驗</small><b class="num">$200</b><small>非社員體驗 $300（含豆花）｜戈22 學員 $200</small></div>
+  </div>
+  <div class="tag" style="margin-top:6px">訓練費含每週三實體課程＋一週線上課表。新社員享毛巾衣＋社團跑衣。</div>
+
+  <h2>來跑一次看看</h2>
+  <form class="form" id="trial">
+    <label>姓名<input id="t-name" required autocomplete="name"></label>
+    <fieldset class="who"><legend>你是</legend>
+      <label class="opt"><input type="radio" name="who" value="emba" checked>政大 EMBA（在學或校友）</label>
+      <label class="opt"><input type="radio" name="who" value="gobi">戈22 挑戰隊學員（週三來一起練）</label>
+      <label class="opt"><input type="radio" name="who" value="out">非政大 EMBA 的跑友</label>
+    </fieldset>
+    <label id="f-cls">入學年＋班別<input id="t-cls" placeholder="例如：2022 文科資"></label>
+    <div id="f-out" hidden style="display:grid;gap:10px">
+      <label>你和九九社的關係<select id="t-rel"><option>社員的親友</option><option>其他學校 EMBA</option><option>政大其他學制</option><option>一般跑友</option></select></label>
+      <label>介紹人（選填）<input id="t-ref" placeholder="例如：樹樹"></label>
+    </div>
+    <label>目前跑步程度<select id="t-lv"><option>從沒跑過</option><option>能跑 5K</option><option>跑過半馬</option><option>跑過全馬以上</option></select></label>
+    <div class="tag" id="t-gobi" hidden>戈壁隊週六練，週三來九九社補一堂教練課。戈22 學員單次比照社員價 $200，也可以直接入社；之後想參加社團比賽、拿毛巾衣和社團跑衣，就入社。</div>
+    <button class="btn" type="submit" id="t-btn">報名週三體驗課（$300 含豆花）</button>
+    <div class="ok" id="t-ok" role="status"></div>
+  </form>
+  <a class="gobi" href="https://www.facebook.com/groups/nccuemba99club" target="_blank" rel="noopener" style="margin-top:22px"><span><b>九九社 Facebook 社團</b><small>團練照片、賽事心得、社員交流都在這裡</small></span><span class="go">加入社團 →</span></a>
+  <div class="join"><b>九九社，</b><span>榮光再燃</span></div>
+</section>
+
+<style>
+.when{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.when b{font-size:34px;line-height:1;color:var(--or)}
+.card h3{font-size:17px;margin:6px 0 2px}
+.kind{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--navy);color:#fff}
+.kind.sun{background:var(--or)}
+.kind.gk{background:#8a6a3d}
+.card.ext{background:var(--soft);border-style:dashed}
+.roll{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.staff .roll{display:block}
+.roll label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px}
+.guest{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;margin:8px 0}
+.gav{width:48px;height:48px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-size:22px;font-style:normal}
+.gl{font-size:12px;font-weight:700;color:var(--or)}
+.guest b{display:block;font-size:16px}
+.guest small{display:block;color:var(--cream);font-size:13px}
+.guest p{margin:6px 0 0;font-size:14px;color:#e6e9ef}
+.intro{margin:4px 0 8px;font-size:15px}
+.card .facts{margin:6px 0}
+.warn{margin-top:4px;background:var(--or2);border-radius:8px;padding:6px 10px;font-size:14px}
+.myin{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;background:var(--or2);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
+.signup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.signup input{border:1px solid var(--line);background:var(--app);border-radius:10px;padding:8px 12px;font-size:16px;min-height:44px}
+@media(max-width:400px){.signup{grid-template-columns:1fr}}
+.who{margin-top:10px}
+.who summary{cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center;color:var(--or)}
+.gb{font-size:11px;font-weight:700;background:#8a6a3d;color:#fff;border-radius:4px;padding:0 5px;vertical-align:2px}
+.gb.nw{background:var(--or)}
+.imp{margin-top:10px}.imp summary{cursor:pointer;font-weight:700;color:var(--or);min-height:36px;display:flex;align-items:center;font-size:15px}
+.imp textarea{width:100%;border:1px solid var(--line);background:var(--app);border-radius:10px;padding:10px;font-size:16px;min-height:120px;margin:6px 0;resize:vertical}
+.gp{margin-top:6px}.gp ol{margin:4px 0 0;padding-left:24px;columns:2;column-gap:16px;font-size:15px}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px;margin:10px 0}
+.tally div{background:var(--soft);border-radius:10px;padding:6px 8px;font-size:13px;color:var(--mute)}
+.tally b{display:block;font-size:24px;line-height:1;color:var(--ink)}
+.cash{background:var(--soft);border-radius:12px;padding:8px 12px}
+.roll .cash label{min-height:36px}
+.duty{background:var(--soft);border-radius:12px;padding:10px 12px}
+.dj{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.dj .job{color:var(--mute);font-size:14px}
+.dj .st{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.need{color:var(--or);font-weight:700}
+.cv{color:var(--or)}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:14px;border-radius:99px}
+.lnk{border:0;background:none;color:var(--or);text-decoration:underline;font-size:14px;padding:4px;min-height:32px}
+.lvform{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lvform select{border:1px solid var(--line);background:var(--app);border-radius:8px;padding:4px 8px;font-size:16px;min-height:36px}
+.roll input{width:22px;height:22px;accent-color:var(--or)}
+.log{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.cover{height:92px;border-radius:12px;background:linear-gradient(135deg,var(--navy) 0 55%,var(--or) 55%);color:#fff;display:grid;align-content:end;padding:8px;font-size:12px;position:relative;overflow:hidden}
+.cover b{font-size:24px;line-height:1}
+.cover::after{content:"";position:absolute;top:10px;left:-6px;width:70px;height:8px;background:repeating-linear-gradient(115deg,var(--cream) 0 5px,transparent 5px 9px);opacity:.8}
+.log h3{font-size:16px;margin:2px 0}
+.log p{margin:2px 0;font-size:14px;color:var(--mute)}
+.log .act{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.log .act a,.log .act button{font-size:14px;border-radius:99px;padding:5px 12px;min-height:36px;text-decoration:none;border:2px solid var(--line);background:none;color:var(--ink);display:inline-flex;align-items:center}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.slot{background:var(--soft);border-radius:12px;padding:10px 12px}
+.slot b{font-size:26px;line-height:1}
+.slot .bar{margin:6px 0}
+.slot .btn{width:100%;min-height:40px;padding:6px 10px;font-size:14px}
+.full{color:var(--or);font-weight:700;font-size:13px}
+.names{display:none;font-size:14px;margin-top:6px}
+.staff .names{display:block}
+</style>
+<section class="view" id="v-runs">
+  <h2 style="margin-top:0">團練與約跑</h2>
+  <div class="note">標「戈22」的是來一起練的戈壁隊員，標「新朋友」的是還不在名冊上的人。</div>
+  <div id="runs"></div>
+  <h2>團練紀錄</h2>
+  <div class="note">照片放在九九社 LINE 群組的相簿，這裡記錄相簿名稱，方便對照查找。</div>
+  <div id="logs"></div>
+  <h2>賽事組隊</h2>
+  <div class="note">有性別名額的接力賽在這裡登記意願，幹部看得到男女各還缺幾位。</div>
+  <div id="teams"></div>
+</section>
+
+<style>
+.weeks{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.weeks button{flex:none;border:2px solid var(--line);background:none;border-radius:99px;padding:6px 14px;min-height:40px;scroll-snap-align:start}
+.weeks button[aria-pressed=true]{border-color:var(--or);background:var(--or);color:#fff}
+.weeks button:disabled{opacity:.45;cursor:default}
+.sheet{background:var(--navy);color:#fff;border-radius:18px;padding:18px 18px 20px;position:relative;overflow:hidden;margin-top:10px}
+.sheet .tag{color:var(--cream)}
+.sheet h3{font-size:24px;margin:4px 0 8px}
+.sheet p{margin:0;color:var(--cream);font-size:15px}
+.sheet .slash{top:18px}
+.grp{display:flex;gap:6px;margin:14px 0 4px}
+.grp button{flex:1;border:0;background:var(--soft);border-radius:10px;min-height:44px;font-size:15px}
+.grp button[aria-pressed=true]{background:var(--or);color:#fff;font-weight:700}
+.dist{display:flex;align-items:baseline;gap:10px;margin:14px 0 8px;flex-wrap:wrap}
+.dist b{font-size:64px;line-height:.9;color:var(--or)}
+.segs{display:flex;gap:3px;height:46px;margin:6px 0 4px}
+.seg{border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;padding:0 6px;white-space:nowrap;overflow:hidden}
+.seg.s0{background:var(--navy)}.seg.s1{background:var(--or)}
+.legend{display:grid;gap:8px;margin-top:10px}
+.lg{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.lg i{width:14px;height:14px;border-radius:4px;display:block;transform:translateY(2px)}
+.lg .pace{font-size:26px;line-height:1;color:var(--or);white-space:nowrap}
+.lg small{display:block;color:var(--mute);font-size:13px}
+.dcard{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.dh2{display:flex;align-items:baseline;gap:8px}.dh2 b{font-size:26px;color:var(--or);line-height:1}
+.dcard h3{font-size:18px;margin:6px 0 8px}
+.sets{display:flex;gap:10px;margin:4px 0}.set{flex:1;display:flex;gap:3px;height:30px}
+.set i{background:var(--or);border-radius:6px}
+.mypace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--soft);border-radius:14px;padding:12px;margin-top:14px}
+.mypace label{font-size:13px;font-weight:700;display:grid;gap:4px}
+.mypace input{border:1px solid var(--line);background:var(--app);border-radius:10px;padding:8px 10px;font-size:16px;min-height:44px}
+.mypace .tag{grid-column:1/-1}
+</style>
+<section class="view" id="v-plan">
+  <h2 style="margin-top:0">訓練建議</h2>
+  <div class="tag" style="margin:-6px 0 8px">陳孟欣教練開課，訓練長龍社確認後發布</div>
+  <div class="weeks" id="weeks"></div>
+  <div id="sheet"></div>
+  <div class="grp" id="grp"></div>
+  <div id="plan"></div>
+  <div class="mypace">
+    <label>我的全馬配速<input id="pm" value="5:50" inputmode="decimal" autocomplete="off" aria-describedby="pace-tip"></label>
+    <label>我的半馬配速<input id="ph" value="5:20" inputmode="decimal" autocomplete="off" aria-describedby="pace-tip"></label>
+    <div class="tag" id="pace-tip">輸入每公里配速，例如 5:50、5.50 或 550 都可以，上面的課表會換算成你自己的配速。</div>
+  </div>
+</section>
+
+<style>
+.me{border:2px solid var(--or);border-radius:16px;padding:14px 16px}
+.me .row{margin-top:8px}
+.fee{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:14px 0}
+.fee .tag{color:var(--cream)}
+.fee .amt{font-size:46px;line-height:1;color:var(--or)}
+.fee .bar{height:12px;margin:10px 0 6px;background:rgb(255 255 255/.15)}
+.flt{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.flt button{border:2px solid var(--line);background:none;border-radius:99px;padding:4px 12px;min-height:36px;font-size:14px}
+.flt button[aria-pressed=true]{border-color:var(--ink)}
+.mem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pill{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;border:0;min-height:30px}
+.pill.y{background:var(--navy);color:#fff}.pill.n{background:var(--or2);color:var(--or)}
+.rule{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+<section class="view" id="v-fees">
+  <h2 style="margin-top:0">會費</h2>
+  <div class="note">這裡顯示你的會籍與訓練費方案；繳費狀態由財務長管理，有問題請找財務長。</div>
+  <div class="me" id="me"></div>
+  <div class="staffonly">
+    <div class="fee">
+      <div class="tag">第11屆會籍費已收</div>
+      <div class="amt num" id="f-amt"></div>
+      <div class="bar"><i id="f-bar"></i></div>
+      <div class="tag" id="f-txt"></div>
+    </div>
+    <div class="flt" id="flt"></div>
+    <div id="mems"></div>
+  </div>
+  <p class="rule">會籍：新社員入社費 $3,500；續會年費 $2,000。訓練費另計：年繳 $6,000（早鳥 95 折 $5,700）／雙月 $1,000／單次 $200；非社員體驗 $300（含豆花）。非政大 EMBA 的跑友費用相同。</p>
+</section>
+
+<style>
+.cal{display:grid;gap:0}
+.ev{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ev b{font-size:22px;white-space:nowrap;color:var(--or)}
+.ev.tbd{color:var(--mute)}
+.ev small{display:block;font-size:13px;color:var(--mute)}
+.crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cm:nth-child(-n+2){background:var(--navy);color:#fff}.cm:nth-child(-n+2) small{color:var(--cream)}
+.cm{background:var(--soft);border-radius:12px;padding:10px 12px}
+.cm small{display:block;font-size:13px;color:var(--mute)}
+.cm b{font-size:16px}
+.tl{border-left:3px solid var(--line);margin-left:8px;padding-left:18px}
+.gen{position:relative;padding:4px 0 16px}
+.gen::before{content:"";position:absolute;left:-26px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--app);border:3px solid var(--or)}
+.gen b.num{font-size:22px}
+.gen p{margin:2px 0;font-size:15px}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bd{border-radius:14px;padding:12px 8px;text-align:center;background:var(--soft);font-size:13px}
+.bd .num{display:block;font-size:26px;line-height:1.1;color:var(--or)}
+.bd.lock{opacity:.4}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.r,th.r{text-align:right;white-space:nowrap}
+.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;background:var(--app);margin-bottom:8px}
+</style>
+<style>
+.glory{background:var(--navy);color:#fff;border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.glory .slash{top:18px}
+.glory h3{font-size:30px;margin:2px 0 6px;color:var(--or)}
+.glory p{margin:4px 0;color:var(--cream);font-size:15px}
+.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.aw{background:var(--soft);border-radius:14px;padding:12px;border-top:4px solid var(--c)}
+.aw b{display:block;font-size:16px}.aw .num{font-size:26px;color:var(--c);line-height:1.1;display:block}
+.aw span{font-size:13px;color:var(--mute)}
+.steps4{display:grid;gap:0;margin:8px 0}
+.s4{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.s4 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.hon{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.medal{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;background:var(--c);box-shadow:inset 0 -4px 0 rgb(0 0 0/.18)}
+.hon h4{margin:0;font-size:16px}.hon p{margin:2px 0;font-size:14px;color:var(--mute)}
+.pend{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--or2);color:var(--or)}
+.gform .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+</style>
+<section class="view" id="v-hall">
+  <div class="glory"><div class="slash"></div><span class="tag" style="color:var(--cream)">九九社獎勵計畫</span><h3>99之光</h3>
+    <p style="font-size:18px;color:#fff;font-weight:700">我99，我驕傲！</p>
+    <p>站上頒獎台，值得喝采。突破自己，同樣值得掌聲。</p></div>
+  <div class="awards" id="awards"></div>
+  <div class="tag">獎金可選擇現金紅包或等值團練單次券。申請資格：當年度社員、有官方成績紀錄的正式賽事，並於個人 Facebook 分享心得、標註九九社粉絲專頁。</div>
+  <h2>99榮耀榜</h2>
+  <div class="note">頒獎在最近一次週三團練後的豆花時間進行。</div>
+  <div id="honors"></div>
+  <h2>登記我的榮耀</h2>
+  <div class="steps4">
+    <div class="s4"><i>1</i><span><b>分享榮耀</b>　個人 Facebook 發文並標註九九社粉絲專頁</span></div>
+    <div class="s4"><i>2</i><span><b>榮耀登記</b>　填下面的表單，由公關長確認</span></div>
+    <div class="s4"><i>3</i><span><b>榮耀時刻</b>　最近一次週三豆花時間公開頒獎、合影</span></div>
+    <div class="s4"><i>4</i><span><b>榮耀紀錄</b>　粉絲專頁分享，登上 99榮耀榜</span></div>
+  </div>
+  <form class="form gform" id="gform">
+    <label>賽事名稱<input id="g-race" required placeholder="例如：2026 臺北馬拉松"></label>
+    <div class="two"><label>日期<input id="g-date" placeholder="12/20" required></label><label>成績<input id="g-time" placeholder="3:28:15"></label></div>
+    <label>獎項<select id="g-type"><option value="卓越">卓越之光｜總排名獲獎</option><option value="競技">競技之光｜分組排名獲獎</option><option value="突破">突破之光｜首次完賽</option></select></label>
+    <label id="g-rank-l">名次說明<input id="g-rank" placeholder="例如：女子總排第 3 名、M50 組第 2 名"></label>
+    <label id="g-first-l" hidden>首次完成的是<select id="g-first"><option>首半馬</option><option>首全馬</option><option>首超馬</option><option>首鐵人三項</option></select></label>
+    <label class="chk" id="g-shirt-l"><input type="checkbox" id="g-shirt">頒獎照片有穿九九社社服（加碼 $100）</label>
+    <label>Facebook 貼文連結<input id="g-fb" placeholder="貼上有標註九九社粉絲專頁的貼文網址" inputmode="url"></label>
+    <label>頒獎照、完賽照或成績證明<input type="file" id="g-pic" accept="image/*"></label>
+    <label>獎金領取方式<select id="g-pay"><option>現金紅包</option><option>等值團練單次券</option></select></label>
+    <div class="ok" id="g-sum" style="display:block;font-weight:500"></div>
+    <button class="btn" type="submit">送出榮耀登記</button>
+    <div class="ok" id="g-ok" role="status"></div>
+  </form>
+  <div class="staffonly"><div class="fee" style="margin-top:16px"><div class="tag">本屆 99之光 獎金</div><div class="amt num" id="g-amt"></div><div class="tag" id="g-txt"></div></div></div>
+  <h2>活動行事曆</h2>
+  <div class="tag" style="margin:-6px 0 6px">2026 年 12 月至 2027 年底</div>
+  <div class="cal" id="cal"></div>
+  <h2>第11屆幹部群</h2>
+  <div class="crew" id="crew"></div>
+  <a href="#wish" class="pin" style="border-left-color:var(--navy);margin-top:18px"><b>社員許願池</b><span>已實現的願望也會留在這裡</span></a>
+  <a href="#douhua" class="pin" style="margin-top:12px"><b>豆花講堂紀錄</b><span>每週三團練後的分享，講者與主題都留在這裡</span></a>
+
+  <h2>賽事資料庫</h2>
+  <div class="note">每場比賽的參賽者與成績都留在社團，下一屆選賽事直接查。</div>
+  <input class="search" id="q" placeholder="搜尋賽事或社員" aria-label="搜尋賽事或社員">
+  <table class="stack"><thead><tr><th>賽事</th><th>社員</th><th class="r">成績</th></tr></thead><tbody id="races"></tbody></table>
+  <h2>歷屆名人堂</h2>
+  <div class="tl" id="tl"></div>
+</section>
+
+<style>
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.chips button{flex:none;border:2px solid var(--line);background:none;border-radius:99px;padding:5px 13px;min-height:38px;font-size:14px;scroll-snap-align:start}
+.chips button[aria-pressed=true]{border-color:var(--or);background:var(--or);color:#fff}
+.vd{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;position:relative}
+.vd.sp{border:2px solid var(--or)}
+.who2{display:flex;gap:10px;align-items:center;margin:4px 0 6px}.who2 b{display:block;font-size:15px}.who2 small{font-size:13px}.who2 a{color:var(--or)}
+.vd .cat{font-size:13px;color:var(--mute);padding-right:76px}
+.vd h3{font-size:18px;margin:2px 0 6px;padding-right:56px}
+.vd .sptag{position:absolute;top:14px;right:14px;background:var(--or);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.offer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--or2);border-radius:10px;padding:8px 12px;margin:8px 0}
+.offer b{font-size:28px;line-height:1;color:var(--or);white-space:nowrap;flex:none;padding-right:4px}
+.vd p{margin:4px 0;font-size:15px}
+.vd .meta{font-size:13px;color:var(--mute)}
+.mcard{background:var(--navy);color:#fff;border-radius:18px;padding:18px 20px;position:relative;overflow:hidden;margin-bottom:6px}
+.mcard .num.big{font-size:64px;line-height:.9;color:var(--or)}
+.mcard .sub{color:var(--cream);font-size:13px}
+.mcard b{font-size:22px}
+.mcard .slash{top:20px}
+</style>
+<section class="view" id="v-shop">
+  <h2 style="margin-top:0">社員好物</h2>
+  <div class="mcard"><div class="slash"></div>
+    <div class="sub">九九社會員卡｜結帳時出示此畫面</div>
+    <div class="row" style="margin-top:6px;align-items:flex-end"><div><b id="mc-name"></b><div class="sub">第11屆社員｜效期至 2027/12/31</div></div><span class="num big">99</span></div>
+  </div>
+  <div class="note">以下皆為實際合作的品牌與優惠。「學長姐品牌」是社員與豆花講堂講者自己的品牌，直接到他們的平台下單；標「贊助」的是有贊助社團的合作廠商。</div>
+  <div class="chips" id="cats"></div>
+  <div id="vendors"></div>
+  <div class="staffonly"><div class="fee" style="margin-top:16px"><div class="tag">本屆廠商合作</div><div class="amt num" id="sp-amt"></div><div class="tag" id="sp-txt"></div></div></div>
+</section>
+
+<style>
+.pin{display:block;text-decoration:none;color:var(--ink);background:var(--or2);border-left:5px solid var(--or);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+.pin b{display:block}
+.pin span{font-size:13px;color:var(--mute)}
+.post{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}
+.post .hd{background:var(--navy);color:#fff;padding:16px 18px}
+.post .hd .tag{color:var(--cream)}
+.post .hd h3{font-size:20px;margin-top:4px}
+.post .bd{padding:14px 18px}
+.post .bd>p{margin:0 0 12px}
+.facts{display:grid;gap:0;margin:0 0 12px}
+.fact{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fact dt{color:var(--mute);font-size:14px}
+.fact dd{margin:0}
+.fact a{color:var(--or)}
+.due{display:flex;align-items:baseline;gap:8px;background:var(--or2);border-radius:10px;padding:8px 12px;margin-bottom:12px;flex-wrap:wrap}
+.due b{font-size:30px;line-height:1;color:var(--or)}
+.post .btn{display:block;text-align:center;text-decoration:none;width:100%}
+.composer{display:none}.staff .composer{display:grid;margin-bottom:16px}
+.composer textarea{border:1px solid var(--line);background:var(--app);border-radius:10px;padding:10px 12px;font-size:16px;min-height:110px;resize:vertical}
+</style>
+<section class="view" id="v-news">
+  <h2 style="margin-top:0">公告</h2>
+  <form class="form composer" id="compose">
+    <b>發布新公告（幹部）</b>
+    <label>標題<input id="c-title" required></label>
+    <label>內容<textarea id="c-body" required></textarea></label>
+    <button class="btn" type="submit">發布</button>
+  </form>
+  <div id="posts"></div>
+</section>
+
+<style>
+.pond{position:relative;height:210px;border-radius:20px;overflow:hidden;background:var(--navy);margin-bottom:6px}
+.pond svg{position:absolute;inset:0;width:100%;height:100%}
+.pond .cap{position:absolute;left:16px;bottom:14px;color:#fff}
+.pond .cap b{display:block;font-size:44px;line-height:1;color:var(--or)}
+.pond .cap span{color:var(--cream);font-size:14px}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.coin{animation:bob 3s ease-in-out infinite}
+.wtabs{display:flex;gap:6px;margin:14px 0 6px}
+.wtabs button{flex:1;border:0;background:var(--soft);border-radius:10px;min-height:42px;font-size:14px}
+.wtabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.wish{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.wish.done{border-color:var(--or);background:var(--or2)}
+.wish .ty{font-size:12px;font-weight:700;color:var(--or)}
+.wish p{margin:4px 0 8px;font-size:16px}
+.wish .row{margin-top:0}
+.plus{border:2px solid var(--line);background:none;border-radius:99px;padding:4px 12px;min-height:36px;font-size:14px}
+.plus[aria-pressed=true]{border-color:var(--or);color:var(--or);font-weight:700}
+.wform textarea{border:1px solid var(--line);background:var(--app);border-radius:10px;padding:10px 12px;font-size:16px;min-height:80px;resize:vertical}
+.chk{display:flex!important;align-items:center;gap:8px;font-weight:500!important}
+.chk input{width:20px;height:20px;accent-color:var(--or)}
+</style>
+<section class="view" id="v-wish">
+  <h2 style="margin-top:0">社員許願池</h2>
+  <div class="pond" aria-hidden="true"><svg id="pondsvg" viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="cap"><b class="num" id="wcount"></b><span>個願望在池子裡</span></div></div>
+  <div class="note">可以許個人目標，也可以許給社團的願望；看到喜歡的願望按「我也想」，人多了幹部就會排進活動。</div>
+  <form class="form wform" id="wform">
+    <label>我的願望<textarea id="w-text" required placeholder="例如：想一起去跑一場日本的馬拉松"></textarea></label>
+    <label>類型<select id="w-type"><option>給社團的願望</option><option>我的個人目標</option></select></label>
+    <label class="chk"><input type="checkbox" id="w-anon">匿名許願</label>
+    <button class="btn" type="submit">投進許願池</button>
+  </form>
+  <div class="wtabs" id="wtabs"></div>
+  <div id="wishes"></div>
+</section>
+
+<style>
+.dhero{background:var(--navy);color:#fff;border-radius:18px;padding:20px 18px;position:relative;overflow:hidden}
+.dhero h3{font-size:28px;margin:4px 0 8px}.dhero p{margin:0 0 6px;color:var(--cream);font-size:15px}
+.dhero .slash{top:16px}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.th{border-radius:14px;padding:12px;background:var(--soft);border-top:4px solid var(--c)}
+.th b{display:block;font-size:16px}.th span{font-size:13px;color:var(--mute)}
+.wk{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.wk .hd{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.wk .hd b{font-size:28px;line-height:1;color:var(--or)}
+.slot2{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.slot2 .k{color:var(--mute);font-size:14px}
+.slot2 .v{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ttag{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;color:#fff;background:var(--c);white-space:nowrap}
+.spk{display:grid;gap:6px;margin-top:6px;background:var(--soft);border-radius:10px;padding:10px}
+.spk select,.spk input{border:1px solid var(--line);background:var(--app);border-radius:8px;padding:6px 10px;font-size:16px;min-height:40px}
+.motto2{text-align:center;margin:22px 0 6px;font-size:17px;line-height:1.8}
+.motto2 b{color:var(--or)}
+</style>
+<section class="view" id="v-douhua">
+  <div class="dhero"><div class="slash"></div><span class="tag" style="color:var(--cream)">豆花講堂</span><h3>一碗豆花，一個故事。</h3>
+    <p>每週三團練後，在台北田徑場留十分鐘給彼此。聊聊跑步、談談專業，也聽聽跑道之外的故事。</p>
+    <p>不需要正式簡報，只要有一個值得分享的故事。</p>
+    <div class="row"><span class="num" style="font-size:26px;color:var(--or)">20:40–20:50</span><span style="color:var(--cream);font-size:14px">每週三團練後｜台北田徑場</span></div></div>
+  <h2>四大分享主題</h2>
+  <div class="themes" id="themes"></div>
+  <h2>講者與豆花認養</h2>
+  <div class="note">歡迎報名擔任講者，也歡迎認養當週豆花。</div>
+  <div id="dweeks"></div>
+  <h2>講堂紀錄</h2>
+  <div id="talks"></div>
+  <div class="motto2">跑步，讓我們相遇。<br>豆花，讓我們留下。<br>分享，讓我們一起成長。<br><b>豆花不只是豆花，跑步不只是跑步。</b></div>
+</section>
+
+<style>
+.cap-hero{background:var(--navy);color:#fff;border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.cap-hero h3{font-size:26px;margin:4px 0 6px}.cap-hero p{margin:0;color:var(--cream);font-size:15px}
+.env{position:relative;margin:16px auto 6px;width:min(300px,90%);aspect-ratio:3/2;background:var(--cream);border-radius:10px;box-shadow:0 10px 24px rgb(0 0 0/.18);overflow:hidden}
+.env::before{content:"";position:absolute;inset:0 0 auto 0;height:62%;background:#f0cfa9;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:inset 0 -4px 0 rgb(0 0 0/.18)}
+.env .to{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:var(--navy);font-size:14px;font-weight:700}
+.cd{text-align:center;margin:6px 0 4px}.cd b{font-size:44px;color:var(--or);line-height:1}
+.letter{background:var(--soft);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:16px;line-height:1.8;border-left:4px solid var(--or)}
+.capf textarea{border:1px solid var(--line);background:var(--app);border-radius:10px;padding:10px 12px;font-size:16px;min-height:150px;resize:vertical}
+</style>
+<section class="view" id="v-capsule">
+  <div class="cap-hero"><span class="tag" style="color:var(--cream)">2027 九九時光膠囊</span><h3>寫給一年後的自己</h3>
+    <p style="color:#fff;font-weight:700;margin-bottom:6px">一年後，你希望自己成為什麼樣子？</p>
+    <p>也許是完成第一場馬拉松、突破個人最佳成績，也許只是希望自己健康、持續運動，每個星期三都能與大家一起跑步。</p>
+    <p style="margin-top:6px">今天，寫下你的目標與心願，將這份承諾封存在時光膠囊裡。2027 年尾牙，我們再與一年後的自己相遇。</p>
+    <p style="margin-top:10px;color:var(--or);font-weight:700">今天種下一個夢想，明年一起見證成長。</p></div>
+  <div class="note" style="margin-top:12px">九九社年度傳承：每年尾牙開啟上一年的時光膠囊，再封存下一年的新願望。</div>
+  <div id="cap-body"></div>
+  <div class="staffonly"><div class="fee" style="margin-top:16px"><div class="tag">已封存的信</div><div class="amt num" id="cap-n"></div><div class="tag">幹部只看得到封數與願意公開分享的人數，看不到內容</div></div></div>
+</section>
+
+<style>
+.tabs{position:sticky;bottom:0;width:100%;margin-top:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--navy);padding:6px 4px max(8px,env(safe-area-inset-bottom));z-index:9}
+
+.tabs a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:#b9c2d3;font-size:11.5px;padding:6px 0;min-height:52px;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--or);font-weight:700}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<nav class="tabs" aria-label="主選單">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>九九社</a>
+  <a href="#runs"><svg viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v4M6 12l3-4h5l2 4 3 1"/></svg>團練</a>
+  <a href="#plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>課表</a>
+  <a href="#fees"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>會費</a>
+  <a href="#shop"><svg viewBox="0 0 24 24"><path d="M3 7h18l-1.5 12h-15z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg>好物</a>
+  <a href="#hall"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg>名人堂</a>
+</nav>
+</div>
+
+<script>
+{
+/* ═══════════════ 設定：部署後把 Apps Script 網址貼在這裡 ═══════════════ */
+const API_URL = '';
+/* 沒有網址時是「示範模式」：資料只在這支手機上改動，不會存檔 */
+
+const DEMO_MODE = !/^https:\/\/script\.google\.com\//.test(API_URL);
+const SEED = {"members": [{"name": "Mars", "plan": "年繳", "kind": "EMBA", "role": "第10屆社長", "note": "由 12/2 接龍匯入，請確認"}, {"name": "葉校長", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Brian", "plan": "年繳", "kind": "EMBA", "role": "訓練長", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Thomas", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "馬克", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Toby", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Yumey", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Ivan", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Grace", "plan": "年繳", "kind": "EMBA", "role": "戈壁長", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Ted", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "HWD", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Peter", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "俊志", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "瓜瓜", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "愛綠", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "stacey", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Shock!", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Molly", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Sean", "plan": "年繳", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Irene", "plan": "雙月", "kind": "EMBA", "role": "財務長", "note": "由 12/2 接龍匯入，請確認"}, {"name": "BrianLin", "plan": "雙月", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Joanne", "plan": "雙月", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "大W", "plan": "雙月", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Zoe", "plan": "雙月", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Chris", "plan": "雙月", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "威廷", "plan": "雙月", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "靜", "plan": "雙月", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "創崇", "plan": "雙月", "kind": "EMBA", "role": "", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Oscar", "plan": "單次", "kind": "EMBA", "note": "由 12/2 接龍匯入，請確認"}, {"name": "Zoella", "plan": "單次", "kind": "EMBA", "note": "由 12/2 接龍匯入，請確認"}, {"name": "樹樹", "real": "劉豫樹", "cls": "2022 文科資", "plan": "年繳", "kind": "EMBA", "role": "社長", "note": "第11屆幹部，請確認接龍用的名字"}, {"name": "Coco", "real": "", "cls": "", "plan": "年繳", "kind": "EMBA", "role": "副社長", "note": "第11屆幹部，請確認接龍用的名字"}, {"name": "Jessie", "real": "", "cls": "", "plan": "年繳", "kind": "EMBA", "role": "公關長", "note": "第11屆幹部，請確認接龍用的名字"}, {"name": "Howard", "real": "", "cls": "", "plan": "年繳", "kind": "EMBA", "role": "營養長", "note": "第11屆幹部，請確認接龍用的名字"}], "sessions": [{"id": "s1202", "date": "2026-12-02", "time": "19:00", "kind": "常態團練", "title": "政大九九社 12/2 團練健康日", "intro": "十二月賽季衝刺開跑！台北馬拉松倒數計時，大家一起出來痛快流汗、維持最佳備戰狀態！", "where": "北田車道旁階梯處", "whereNote": "主場館與暖身場因國小分區運動會暫停開放，屆時視現場暖身場是否提早開放調整", "supply": "愛心豆花，跑完補充甜蜜能量", "buy": "必邁、特步團購收單只到今天（12/1）", "cap": "60", "album": "12/2 團練健康日"}, {"id": "s1216", "date": "2026-12-16", "time": "19:00", "kind": "常態團練", "title": "12/16 週三團練", "where": "台北田徑場", "cap": "60"}, {"id": "s1219g", "date": "2026-12-19", "time": "06:00", "kind": "戈22", "title": "戈22 挑戰隊週六團練", "intro": "戈壁隊主辦，報名與點名請用戈22 的 NCCU GobiTrack。", "where": "依戈22 公告", "link": "https://nccugobi2026.github.io/gobi22/"}, {"id": "s1223", "date": "2026-12-23", "time": "19:00", "kind": "常態團練", "title": "12/23 週三團練", "where": "台北田徑場", "cap": "60"}, {"id": "s1230", "date": "2026-12-30", "time": "19:00", "kind": "常態團練", "title": "12/30 週三團練", "where": "台北田徑場", "cap": "60"}], "signups": [{"sid": "s1202", "name": "Mars", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "葉校長", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Brian", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Thomas", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "馬克", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Toby", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Yumey", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Ivan", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Grace", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Ted", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "HWD", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Peter", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "俊志", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "瓜瓜", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "愛綠", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "stacey", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Shock!", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Molly", "plan": "年繳", "note": "不要豆花", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Sean", "plan": "年繳", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Irene", "plan": "雙月", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "BrianLin", "plan": "雙月", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Joanne", "plan": "雙月", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "大W", "plan": "雙月", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Zoe", "plan": "雙月", "note": "不用豆花", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Chris", "plan": "雙月", "note": "不用豆花", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "威廷", "plan": "雙月", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "靜", "plan": "雙月", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "創崇", "plan": "雙月", "note": "", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Oscar", "plan": "單次", "at": "2026-12-01 12:00"}, {"sid": "s1202", "name": "Zoella", "plan": "單次", "at": "2026-12-01 12:00"}], "duty": [{"sid": "s1216", "job": "現場統籌＋新人接待", "who": "樹樹"}, {"sid": "s1216", "job": "課表確認", "who": "Brian"}, {"sid": "s1216", "job": "點名", "who": "Coco"}, {"sid": "s1216", "job": "收訓練費", "who": "Irene"}, {"sid": "s1216", "job": "補給", "who": "Howard"}, {"sid": "s1216", "job": "拍照紀錄", "who": "Jessie"}, {"sid": "s1223", "job": "現場統籌＋新人接待", "who": "樹樹"}, {"sid": "s1223", "job": "課表確認", "who": "Brian"}, {"sid": "s1223", "job": "點名", "who": "Coco"}, {"sid": "s1223", "job": "收訓練費", "who": "Irene"}, {"sid": "s1223", "job": "補給", "who": "Howard"}, {"sid": "s1223", "job": "拍照紀錄", "who": "Jessie"}, {"sid": "s1230", "job": "現場統籌＋新人接待", "who": "樹樹"}, {"sid": "s1230", "job": "課表確認", "who": "Brian"}, {"sid": "s1230", "job": "點名", "who": "Coco"}, {"sid": "s1230", "job": "收訓練費", "who": "Irene"}, {"sid": "s1230", "job": "補給", "who": "Howard"}, {"sid": "s1230", "job": "拍照紀錄", "who": "Jessie"}], "plan": [{"wid": "w1204", "label": "12/4（五）", "title": "台北馬減量調整週", "intro": "本週以較短的距離做配速及有氧恢復，全程以漸加速跑的模式進行。", "tab": "馬拉松組", "seg": "前 16K", "km": "16", "base": "半馬", "add": "30"}, {"wid": "w1204", "label": "12/4（五）", "title": "台北馬減量調整週", "intro": "本週以較短的距離做配速及有氧恢復，全程以漸加速跑的模式進行。", "tab": "馬拉松組", "seg": "最後 2K", "km": "2", "base": "全馬", "add": "0", "note": "起跑後漸加速"}, {"wid": "w1204", "label": "12/4（五）", "title": "台北馬減量調整週", "intro": "本週以較短的距離做配速及有氧恢復，全程以漸加速跑的模式進行。", "tab": "半馬組", "seg": "前 10K", "km": "10", "base": "半馬", "add": "10"}, {"wid": "w1204", "label": "12/4（五）", "title": "台北馬減量調整週", "intro": "本週以較短的距離做配速及有氧恢復，全程以漸加速跑的模式進行。", "tab": "半馬組", "seg": "最後 2K", "km": "2", "base": "半馬", "add": "0", "note": "起跑後漸加速"}, {"wid": "w1204", "label": "12/4（五）", "title": "台北馬減量調整週", "intro": "本週以較短的距離做配速及有氧恢復，全程以漸加速跑的模式進行。", "tab": "十公里組", "sub": "或 45 分鐘", "seg": "前 6K", "km": "6", "base": "無", "note": "輕鬆有氧跑"}, {"wid": "w1204", "label": "12/4（五）", "title": "台北馬減量調整週", "intro": "本週以較短的距離做配速及有氧恢復，全程以漸加速跑的模式進行。", "tab": "十公里組", "sub": "或 45 分鐘", "seg": "最後 1K", "km": "1", "base": "無", "note": "漸加速跑"}, {"wid": "w1207", "label": "12/7", "title": "長距離專項能力週", "intro": "本週以中距離反覆跑配合有氧跑做綜合練習，以增進長距離專項能力。", "tab": "週三團練", "seg": "800m 間歇", "sets": "4 組 × 2 趟", "reps": "8", "repM": "800", "base": "半馬", "add": "-10", "rest": "組內慢跑 200m 或休 90 秒；每組間休 3 分鐘"}, {"wid": "w1207", "label": "12/7", "title": "長距離專項能力週", "intro": "本週以中距離反覆跑配合有氧跑做綜合練習，以增進長距離專項能力。", "tab": "週四有氧", "seg": "60 分鐘慢跑", "base": "半馬", "add": "50", "note": "從這個配速起跑"}, {"wid": "w1207", "label": "12/7", "title": "長距離專項能力週", "intro": "本週以中距離反覆跑配合有氧跑做綜合練習，以增進長距離專項能力。", "tab": "自主練習", "seg": "300m 快跑", "sets": "8 趟", "reps": "8", "repM": "300", "base": "半馬", "add": "-35", "rest": "每趟休 90 秒"}], "posts": [{"id": "p1", "date": "2026-12-07", "tag": "活動", "title": "政大九九社 2026 尾牙暨新舊社長交接晚宴", "intro": "見證交接、同歡摸彩與個人才藝秀！特別邀請陸承蔚 Lou 學姊分享 30 分鐘生命故事：從征服聖母峰馬拉松，到歷經脊椎爆裂重傷與漫長復健，再勇敢重回賽場挺進 KONA 的重生歷程。", "time": "2026/12/24（四）18:00 入席／18:30 開席", "place": "鉅星匯國際宴會廳｜台北市中山區新生北路二段 28 號 2 樓（欣欣百貨 B2 特約停車場）", "fee": "今年度社員免費；攜伴每位 $1,000", "pay": "匯款請填末五碼，或週三團練交給財務長玉媚學姊", "due": "2026-12-11", "outro": "才藝表演、摸彩贊助歡迎同步填表報名，12/24 一起舉杯迎向 27 新氣象！", "link": "https://forms.gle/uX6YhZz3weaQezYW9", "linkText": "填寫尾牙報名表單", "pin": "Y"}, {"id": "p2", "date": "2026-12-10", "tag": "活動預告", "title": "2027 搶先預告：跟著 99社跑進山林", "intro": "明年除了平常的公路跑步團練，我們也要一起跑進山林！預計安排一個週六，邀請山羚羊創辦人「光哥」協助安排專業教練，帶大家體驗越野跑（Trail Running）。沒接觸過越野跑的社員也能入門，感受不同於公路跑步的樂趣，一起探索山林、親近大自然。", "time": "2027 上半年的某個週六（確認後公布）", "outro": "2027 年，跟著 99社解鎖更多運動體驗！活動日期及細節確認後再公布，敬請期待！", "link": "https://www.facebook.com/share/r/1E4b9QqUjt/?mibextid=wwXIfr", "linkText": "看越野跑介紹影片"}], "calendar": [{"when": "12/24", "title": "尾牙暨新舊社長交接晚宴", "desc": "2026 年，週四｜鉅星匯國際宴會廳", "ok": "Y"}, {"when": "2/10", "title": "開工生肖跑", "desc": "2027 年大年初五，週三", "ok": "Y"}, {"when": "2/20", "title": "戈22 海選", "desc": "週六｜社員可報名參加或擔任志工", "ok": "Y"}, {"when": "2/21", "title": "校友博覽會", "desc": "週日，日期暫定｜九九社設攤招生", "ok": "Y"}, {"when": "上半年", "title": "越野跑體驗日", "desc": "週六｜山羚羊創辦人光哥安排專業教練帶領，日期確認後公布", "ok": "Y"}, {"when": "上半年", "title": "（其他上半年活動待規劃）", "desc": "", "ok": ""}, {"when": "9月", "title": "山羚羊越野｜虎頭山站", "desc": "EMBA 組 2 男 1 女｜2026 為 9/6（日），2027 日期待公告", "ok": "Y"}, {"when": "10/10", "title": "盲人公益路跑", "desc": "週日", "ok": "Y"}, {"when": "11/6–7", "title": "全國 EMBA 馬拉松接力", "desc": "嘉義大學主辦｜日期為預估", "ok": "Y"}, {"when": "11月", "title": "廈門工學院接力賽", "desc": "7 男 3 女，落地招待｜2026 為 11/21，2027 日期待公告", "ok": "Y"}, {"when": "12月", "title": "政大校園馬", "desc": "往年在 12 月第一週", "ok": "Y"}, {"when": "12月", "title": "臺北馬拉松", "desc": "社團名額視當年狀況，另行公告", "ok": "Y"}, {"when": "年底", "title": "2027 尾牙＋社長交接", "desc": "開啟 2027 九九時光膠囊，封存 2028 新願望", "ok": "Y"}], "crew": [{"role": "社長", "name": "樹樹", "duty": "帶領社團方向、統籌幹部分工，對外代表九九社"}, {"role": "副社長", "name": "Coco", "duty": "與社長共同帶領社團、協調各組幹部，社長不在時代理社務"}, {"role": "財務長", "name": "家溱", "duty": "會費與收支"}, {"role": "訓練長", "name": "龍社", "duty": "聯絡教練、溝通每週課表"}, {"role": "公關長", "name": "Jessie", "duty": "社團推廣與形象、99之光登記"}, {"role": "營養長", "name": "Howard", "duty": "團練補給"}, {"role": "戈壁長", "name": "歐姊", "duty": "銜接戈壁挑戰隊、賽事組隊"}], "history": [{"gen": "第11屆", "year": "2027", "text": "社長 劉豫樹（樹樹）｜2022 文科資｜目標：建立 99 社 App 與交接制度"}, {"gen": "第10屆", "year": "", "text": "社長 黃茂書（Mars）｜108 文科資創"}, {"gen": "第8–9屆", "year": "", "text": "社長 郭立欣（阿丹哥）｜107 文科資創｜連任兩屆"}, {"gen": "第7屆", "year": "", "text": "社長 宋昌龍（Brian）｜104 文科資創"}, {"gen": "第6屆", "year": "", "text": "社長 賴建芳（大未來）｜108 全企"}, {"gen": "第5屆", "year": "", "text": "社長 周光華（Julian Chou）｜107 全企"}, {"gen": "第4屆", "year": "", "text": "社長 江明昌（Toby）｜104 文科資創"}, {"gen": "第3屆", "year": "", "text": "社長 曹克銘（KK）｜99 文科資創"}, {"gen": "第2屆", "year": "", "text": "社長 李志剛（Richard Lee）｜96 風管"}, {"gen": "第1屆", "year": "2016 創社", "text": "創社社長 鄭麗惠（Kelly Cheng）｜97 企管"}], "shop": [{"type": "本屆贊助", "cat": "學長姐品牌", "name": "法蘭克肉品超市", "by": "Apple 張舒涵 學姊、張詔崴 學長", "ind": "肉品零售｜本屆贊助", "rel": "2026 中秋團練後，送大家美國板腱牛排與松露牛漢堡排", "offer": "加肉優惠", "offerNote": "官網下單備註「政大九九社」，學長姐幫你加肉", "desc": "美國板腱牛排建議完全解凍後煎至五～七分熟；松露牛漢堡排解凍後輕壓平，不用加油直接煎至全熟。歡迎到實體門市逛逛，補充蛋白質！", "url": "https://www.frankmeats.com/v2/Shop/StoreList/38448", "urlText": "前往官網下單", "video": "https://youtu.be/dUOP6cp8vFM?si=HEV1FDg1Rkjcdrri", "videoText": "看松露牛漢堡排料理影片"}, {"type": "學長姐品牌", "cat": "學長姐品牌", "name": "脈衝星 PulsarPump", "by": "黎乃良醫師（乃良學姊）", "ind": "戈14 隊醫｜麻醉科・疼痛科醫師", "rel": "豆花講堂 10/14｜跑者營養", "desc": "政大 EMBA 學姊創立的台灣運動營養補給品牌，2020 年成立。為馬拉松、鐵人三項、自行車、越野跑等耐力運動設計，產品有能量膠、電解質、肌酸、EPA 魚油等，依賽前、賽中、日常訓練分類。", "url": "https://www.pulsarpump.com/", "urlText": "前往官網"}, {"type": "學長姐品牌", "cat": "學長姐品牌", "name": "山衣丁 Planedo／繭裹子", "by": "Vinka 學長", "ind": "山衣丁工作室｜跑步、越野、登山服飾與裝備", "rel": "政大學長的店", "desc": "從城市日常到山野步道，主打跑步、越野、登山服飾與裝備，也有赤足鞋、越野鞋、跑帽、背心腰包等，門市可以試穿選購。旗下另有繭裹子線上商城。", "addr": "台北大稻埕門市｜台北市大同區迪化街一段 335 號 1 樓\n高雄駁二門市｜高雄市鹽埕區大義街 2-2 號（駁二大義倉庫 C8-9）", "url": "https://www.planedo.cc/", "urlText": "前往官網下單"}, {"type": "特約廠商", "cat": "運動眼鏡", "name": "AKIWEI 太陽眼鏡", "offer": "政大 EMBA 專屬價", "offerNote": "即日起至 5/31 截止", "desc": "政大 EMBA 團購優惠，AKIWEI 專區太陽眼鏡享專屬甜甜價。", "use": "從優惠專區下單，結帳時輸入折扣碼 NCCUEMBA", "url": "https://www.akiwei.com/pages/emba", "urlText": "前往 EMBA 優惠專區", "staffNote": "5/31 截止"}, {"type": "特約廠商", "cat": "補給品", "name": "GA 黃金甲 GA GEL", "offer": "不定時開團購", "offerNote": "開團時會在公告與 LINE 群組通知", "desc": "台灣運動補給品牌，2026/9/9 曾到九九社豆花講堂分享。代表產品有太空能量膠（小銀膠）、太空能量膠 MAX（小金膠）、ULTRA 能量膠，全家便利商店也買得到。", "use": "跟團購買，或自行至官網、通路購買", "url": "https://www.galife.com.tw/", "urlText": "前往官網", "staffNote": "不定時團購，請保持聯繫"}, {"type": "特約廠商", "cat": "補給品", "name": "BLACT 堡醫師黑科技", "offer": "社員優惠洽談中", "offerNote": "確認後公布", "desc": "復健科侯鐘堡醫師（226K 超鐵完賽）創立的運動補給品牌，為馬拉松、鐵人、越野等長距離運動設計，產品有電解質膠囊、甜菜根膠囊、果膠等。台北原力復健科可現場諮詢體驗。", "use": "官網線上購買，全台宅配", "url": "https://mall.blact.co/", "urlText": "前往官網", "staffNote": "優惠內容洽談中"}, {"type": "特約廠商", "cat": "恢復按摩", "name": "威立康體 Wellcon 運動按摩", "offer": "首次 $1,500／小時", "offerNote": "首次預約不限時數；之後可買 4 小時套票優惠 $6,400（原價 $6,600，平均每小時 $1,600）", "desc": "2007 年起投入運動按摩教學，長期服務跑者、單車與鐵人三項選手。提供運動按摩、肌筋膜放鬆、淋巴引流。", "use": "出示九九社 LINE 群組即享優惠", "addr": "台北市大安區信義路三段 109 之 7 號 5 樓之 1", "tel": "02-2701-1833", "url": "https://wellcon.com.tw/", "urlText": "前往官網", "staffNote": "洽談中：團購課程、戈壁備戰期間優惠"}], "talks": [{"date": "2026-12-24", "speaker": "陸承蔚 Lou 學姊", "theme": "故事", "desc": "尾牙晚宴｜從聖母峰馬拉松、脊椎爆裂重傷與復健，到重回賽場挺進 KONA 的重生歷程"}, {"date": "2026-10-14", "speaker": "黎乃良醫師（乃良學姊）", "theme": "營養", "desc": "週三團練｜戈14 隊醫、麻醉／疼痛科；脈衝星創辦人，現場能量補充品試吃"}, {"date": "2026-09-09", "speaker": "GA 黃金甲", "theme": "營養", "desc": "週三團練｜台灣運動補給品牌分享，之後不定時為社員開團購"}], "douhua": [{"date": "2026-12-16"}, {"date": "2026-12-23"}, {"date": "2026-12-30"}, {"date": "2027-01-06"}, {"date": "2027-01-13"}, {"date": "2027-01-20"}, {"date": "2027-01-27"}], "honors": [], "wishes": [], "teams": [{"id": "t1", "title": "山羚羊越野｜虎頭山站", "desc": "EMBA 組，2027 日期待公告", "male": "2", "female": "1"}, {"id": "t2", "title": "廈門工學院接力賽", "desc": "落地招待，2027 日期待公告", "male": "7", "female": "3"}, {"id": "t3", "title": "全國 EMBA 馬拉松接力", "desc": "嘉義大學，預估 11/6–7，名額待公告", "male": "", "female": ""}], "teamSignups": [], "races": [], "trials": [], "capsule": [], "settings": [{"key": "年度", "value": "2027"}, {"key": "屆別", "value": "第11屆"}]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('zh-TW');
+const yes = v => /^(y|yes|true|1|是|v|✓)$/i.test(String(v ?? '').trim());
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} } };
+
+let D = JSON.parse(JSON.stringify(SEED));
+let me = store.get('99me') || '';
+let pwd = store.get('99pwd') || '';
+let staff = false;
+
+/* ─── 日期 ─── */
+const today = new Date(); today.setHours(0,0,0,0);
+const pd = s => { const m = String(s||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; };
+const md = s => { const d = pd(s); return d ? `${d.getMonth()+1}/${d.getDate()}` : String(s||''); };
+const wd = s => { const d = pd(s); return d ? '週' + '日一二三四五六'[d.getDay()] : ''; };
+const daysTo = s => { const d = pd(s); return d ? Math.round((d - today) / 864e5) : null; };
+const stamp = () => { const d = new Date(); const p = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+/* ─── 提示 ─── */
+let toastT;
+const toast = (msg, bad) => { const t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast', 3200); };
+
+/* ─── 後台連線 ─── */
+const post = async body => {
+  const r = await fetch(API_URL, { method:'POST', body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok) { const e = new Error(j.error || '後台錯誤'); e.code = j.code; throw e; }
+  return j;
+};
+const load = async () => {
+  if (DEMO_MODE) { renderAll(); return; }
+  $('#loading').hidden = false;
+  try {
+    const j = staff && pwd ? await post({ action:'staffAll', pwd }) : await post({ action:'all' });
+    D = Object.assign(JSON.parse(JSON.stringify(SEED)), j.data);
+  } catch (e) {
+    if (e.code === 'AUTH') { setStaff(false); pwd = ''; store.set('99pwd', null); toast('幹部密碼失效，請重新登入', 1); }
+    else toast('連線失敗，顯示的可能是舊資料：' + e.message, 1);
+  }
+  $('#loading').hidden = true;
+  renderAll();
+};
+/* 每個寫入動作：先在畫面上改（apply），再送後台；後台失敗就重新讀取 */
+const act = async (action, payload, apply, okMsg) => {
+  if (apply) { apply(); renderAll(); }
+  if (DEMO_MODE) { if (okMsg) toast(okMsg + '（示範模式，不會存檔）'); return true; }
+  try { const j = await post(Object.assign({ action, pwd }, payload)); if (okMsg) toast(okMsg); await load(); return j; }
+  catch (e) { toast(e.message, 1); await load(); return false; }
+};
+
+/* ─── 身分 ─── */
+const member = n => (D.members || []).find(m => m.name === n);
+const needMe = () => { if (me) return true; openWho(); return false; };
+const openWho = () => {
+  const names = (D.members || []).map(m => m.name).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+  $('#who-list').innerHTML = names.map(n => `<button type="button" class="nm" data-nm="${esc(n)}">${esc(n)}</button>`).join('') || '<div class="tag">名冊還是空的</div>';
+  $('#who-q').value = ''; $('#who').hidden = false; $('#who-q').focus();
+};
+$('#who-q').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('#who-list .nm').forEach(b => b.hidden = q && !b.dataset.nm.toLowerCase().includes(q)); });
+$('#who-list').addEventListener('click', e => { const b = e.target.closest('[data-nm]'); if (!b) return; me = b.dataset.nm; store.set('99me', me); $('#who').hidden = true; renderAll(); toast(`嗨，${me}！`); });
+$('#who-new').onclick = () => { $('#who').hidden = true; location.hash = 'home'; setTimeout(() => $('#trial').scrollIntoView({ behavior:'smooth' }), 150); };
+$('#who-x').onclick = () => $('#who').hidden = true;
+$('#me-chip').onclick = openWho;
+
+/* ─── 幹部模式 ─── */
+const setStaff = on => { staff = on; document.body.classList.toggle('staff', on); $('#r-mem').setAttribute('aria-pressed', !on); $('#r-staff').setAttribute('aria-pressed', on); };
+$('#r-mem').onclick = () => { setStaff(false); load(); };
+$('#r-staff').onclick = async () => {
+  if (DEMO_MODE) { setStaff(true); renderAll(); toast('示範模式：不用密碼就能看幹部畫面'); return; }
+  if (pwd) { setStaff(true); await load(); return; }
+  $('#pw').hidden = false; $('#pw-in').value = ''; $('#pw-in').focus();
+};
+$('#pw-x').onclick = () => $('#pw').hidden = true;
+$('#pw-f').addEventListener('submit', async e => {
+  e.preventDefault(); const p = $('#pw-in').value;
+  try { await post({ action:'staffCheck', pwd:p }); pwd = p; store.set('99pwd', p); $('#pw').hidden = true; setStaff(true); await load(); toast('已切到幹部模式'); }
+  catch (err) { toast(err.message, 1); }
+});
+
+/* ─── 分頁 ─── */
+const views = ['home','runs','plan','fees','shop','hall','news','wish','douhua','capsule'];
+let seenPost = store.get('99seen') || '';
+const route = () => {
+  const h = location.hash.slice(1), v = views.includes(h) ? h : 'home';
+  views.forEach(x => $('#v-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('.tabs a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (v === 'news') { const p = sortedPosts()[0]; if (p) { seenPost = p.id; store.set('99seen', seenPost); } drawDot(); }
+  window.scrollTo(0, 0);
+};
+window.addEventListener('hashchange', route);
+
+/* ═══════════════ 首頁 ═══════════════ */
+const drawHome = () => {
+  $('#st-mem').textContent = fmt((D.members || []).length);
+  $('#st-run').textContent = fmt((D.sessions || []).filter(s => s.kind !== '戈22' && pd(s.date) && pd(s.date) < today).length);
+  $('#st-glory').textContent = fmt((D.honors || []).filter(h => h.status === '已頒').length);
+  $('#me-chip').textContent = me ? me : '我是誰？';
+};
+$('#trial').addEventListener('change', e => { if (e.target.name !== 'who') return; const v = e.target.value, out = v === 'out'; $('#f-cls').hidden = out; $('#f-out').hidden = !out; $('#t-gobi').hidden = v !== 'gobi'; $('#t-btn').textContent = v === 'gobi' ? '報名週三團練（戈22 學員 $200）' : '報名週三體驗課（$300 含豆花）'; });
+$('#trial').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, n = $('#t-name').value.trim(); if (!n) return;
+  const v = f.querySelector('[name=who]:checked').value;
+  const who = { emba:'政大 EMBA', gobi:'戈22 學員', out:'非政大 EMBA' }[v];
+  const ok = await act('trial', { name:n, who, cls:$('#t-cls').value.trim(), rel: v === 'out' ? $('#t-rel').value : '', ref: v === 'out' ? $('#t-ref').value.trim() : '', level:$('#t-lv').value }, null, '報名已送出');
+  if (ok) { const o = $('#t-ok'); o.textContent = `${n}，收到了！週三 19:00 台北田徑場見，到場找現場統籌報到。`; o.style.display = 'block'; f.reset(); $('#f-cls').hidden = false; $('#f-out').hidden = true; $('#t-gobi').hidden = true; }
+});
+
+/* ═══════════════ 團練 ═══════════════ */
+const PL = { '年繳':'年繳組', '雙月':'雙月繳組', '單次':'單次繳交組' };
+const planKey = p => /年/.test(p) ? '年繳' : /雙|月/.test(p) ? '雙月' : '單次';
+const whys = ['工作加班','出差','身體不適','家庭因素','其他'];
+let asking = null;
+const joinedOf = sid => (D.signups || []).filter(x => x.sid === sid);
+const dutyOf = sid => (D.duty || []).filter(x => x.sid === sid);
+const supplyWord = r => r.supply ? r.supply.split('，')[0].replace('愛心', '') : '';
+const grouped = r => ['年繳','雙月','單次'].map(k => ({ k, list: joinedOf(r.id).filter(x => planKey(x.plan) === k) }));
+const lineText = r => {
+  let t = `【${r.title}🏃‍♂️🔥】\n`; if (r.intro) t += `🔥 ${r.intro}\n`;
+  t += `⏰ 團練時間：${md(r.date)} (${wd(r.date).slice(1)}) ${r.time}\n📍 集合地點：${r.where}${r.whereNote ? `（${r.whereNote}）` : ''}\n`;
+  if (r.guestName) t += `🥣 豆花講堂（20:40）：${r.guestName}${r.guestRole ? `（${r.guestRole}）` : ''}\n${r.guestDesc ? r.guestDesc + '\n' : ''}`;
+  if (r.buy) t += `👟 團購提醒：${r.buy}\n`; if (r.supply) t += `🙏 特別補給：${r.supply}\n`; t += '🍴 團練接龍\n';
+  grouped(r).forEach(g => { t += `【${PL[g.k]}】${g.k === '單次' ? '（請找財務長繳費）' : ''}\n`; g.list.forEach((x, i) => { t += `${i+1}. ${x.name}${x.note ? `（${x.note}）` : ''}\n`; }); t += '\n'; });
+  return t.trim();
+};
+const dutyHTML = r => {
+  const ds = dutyOf(r.id); if (!ds.length) return '';
+  const need = ds.filter(d => d.off && !d.cover).length;
+  return `<div class="duty"><div class="row" style="margin:0 0 4px"><b>幹部值勤</b><span class="tag">${need ? `<span class="need">有 ${need} 項需代班</span>` : '人力到齊'}</span></div>
+  ${ds.map(d => { const k = `${r.id}|${d.job}`, mine = d.who === me; let st;
+    if (d.off) st = `<span class="tag">${esc(d.who)} 請假（${esc(d.off)}）</span>${d.cover ? `<b class="cv">代班：${esc(d.cover)}</b>${d.cover === me ? ` <button class="lnk" data-uncover="${esc(k)}">取消代班</button>` : ''}` : (mine ? `<button class="lnk" data-back="${esc(k)}">取消請假</button>` : `<button class="btn sm" data-cover="${esc(k)}">我來代班</button>`)}`;
+    else st = mine ? (asking === k ? `<form class="lvform" data-lf="${esc(k)}"><select name="why" aria-label="請假原因">${whys.map(w => `<option>${w}</option>`).join('')}</select><button class="btn sm" type="submit">送出</button><button class="lnk" type="button" data-x="1">取消</button></form>` : `<b>${esc(d.who)}</b> <button class="lnk" data-lv="${esc(k)}">我要請假</button>`) : `<b>${esc(d.who)}</b>`;
+    return `<div class="dj"><span class="job">${esc(d.job)}</span><span class="st">${st}</span></div>`; }).join('')}</div>`;
+};
+const extCard = r => `<article class="card ext"><div class="when"><b class="num">${md(r.date)}</b><span>${wd(r.date)} ${esc(r.time)}</span><span class="kind gk">戈22</span></div>
+  <h3>${esc(r.title)}</h3>${r.intro ? `<p class="intro">${esc(r.intro)}</p>` : ''}<div class="tag">${esc(r.where)}</div>
+  <div class="row"><button class="btn" type="button" data-gojoin="1" style="flex:1">戈22 學員：週三來九九社一起練</button></div>
+  ${r.link ? `<a class="btn ghost" href="${esc(r.link)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px">看戈22 挑戰隊</a>` : ''}</article>`;
+const upcoming = () => (D.sessions || []).filter(s => pd(s.date) && pd(s.date) >= today).sort((a, b) => pd(a.date) - pd(b.date)).slice(0, 6);
+const drawRuns = () => {
+  const list = upcoming();
+  $('#runs').innerHTML = list.length ? list.map(r => {
+    if (r.kind === '戈22') return extCard(r);
+    const J = joinedOf(r.id), n = J.length, mine = J.find(x => x.name === me), g = grouped(r);
+    const noSup = J.filter(x => /不(要|用)/.test(x.note || '')).length, singles = g[2].list;
+    const myPlan = (member(me) || {}).plan || '單次';
+    return `<article class="card"><div class="when"><b class="num">${md(r.date)}</b><span>${wd(r.date)} ${esc(r.time)}</span><span class="kind ${r.kind === '週日約跑' ? 'sun' : ''}">${esc(r.kind || '團練')}</span></div>
+    <h3>${esc(r.title)}</h3>${r.intro ? `<p class="intro">${esc(r.intro)}</p>` : ''}
+    ${r.guestName ? `<div class="guest"><div class="gav num">${esc(r.guestName[0])}</div><div><span class="gl">豆花講堂${r.guestTheme ? '｜跑者' + esc(r.guestTheme) : ''}</span><b>${esc(r.guestName)}</b>${r.guestRole ? `<small>${esc(r.guestRole)}</small>` : ''}${r.guestDesc ? `<p>${esc(r.guestDesc)}</p>` : ''}</div></div>` : ''}
+    <dl class="facts"><div class="fact"><dt>集合</dt><dd>${esc(r.where)}${r.whereNote ? `<div class="warn">${esc(r.whereNote)}</div>` : ''}</dd></div>
+    ${r.supply ? `<div class="fact"><dt>補給</dt><dd>${esc(r.supply)}</dd></div>` : ''}${r.buy ? `<div class="fact"><dt>團購</dt><dd>${esc(r.buy)}</dd></div>` : ''}</dl>
+    <div class="row"><div class="bar"><i style="width:${Math.min(100, n / (+r.cap || 60) * 100)}%"></i></div><span class="tag">已報名 ${n} 人</span></div>
+    ${mine ? `<div class="myin"><span>已報名｜${PL[planKey(mine.plan)]}${mine.note ? '｜' + esc(mine.note) : ''}</span><button class="lnk" data-out="${esc(r.id)}">取消報名</button></div>`
+      : `<form class="signup" data-su="${esc(r.id)}"><input name="note" placeholder="備註（選填）${r.supply ? `，例如：不要${esc(supplyWord(r))}` : ''}" aria-label="報名備註"><button class="btn" type="submit">${me ? '報名｜' + PL[planKey(myPlan)] : '先選擇我是誰'}</button></form>`}
+    <details class="who"><summary>看報名名單（${n}）</summary>${g.map(x => x.list.length ? `<div class="gp"><b>${PL[x.k]}</b>${x.k === '單次' ? '<span class="tag">請找財務長繳費</span>' : ''}<ol>${x.list.map(y => `<li>${esc(y.name)}${yes(y.gobi) ? ' <span class="gb">戈22</span>' : ''}${yes(y.isNew) ? ' <span class="gb nw">新朋友</span>' : ''}${y.note ? ` <span class="tag">（${esc(y.note)}）</span>` : ''}</li>`).join('')}</ol></div>` : '').join('') || '<div class="tag">還沒有人報名</div>'}</details>
+    <div class="roll">${dutyHTML(r)}
+      <div class="tally"><div><b class="num">${g[0].list.length}</b>年繳</div><div><b class="num">${g[1].list.length}</b>雙月</div><div><b class="num">${singles.length}</b>單次</div>${J.some(x => yes(x.gobi)) ? `<div><b class="num">${J.filter(x => yes(x.gobi)).length}</b>戈22</div>` : ''}${r.supply ? `<div><b class="num">${n - noSup}</b>份${esc(supplyWord(r))}</div>` : ''}</div>
+      ${singles.length ? `<div class="cash"><b>單次收費</b>${singles.map(x => { const isM = !!member(x.name) && !yes(x.isNew), amt = isM || yes(x.gobi) ? 200 : 300; return `<label><input type="checkbox" data-pay="${esc(r.id)}" data-p="${esc(x.name)}" ${yes(x.paid) ? 'checked' : ''}>${esc(x.name)} <span class="tag">${isM ? '社員' : yes(x.gobi) ? '戈22 學員' : '非社員'} $${amt}</span></label>`; }).join('')}<div class="tag">已收 $${fmt(singles.filter(x => yes(x.paid)).reduce((s, x) => s + ((!!member(x.name) && !yes(x.isNew)) || yes(x.gobi) ? 200 : 300), 0))}</div></div>` : ''}
+      <div class="row" style="margin:10px 0 4px"><b>點名</b><span class="tag">出席 ${J.filter(x => yes(x.present)).length} / ${n}</span></div>
+      ${J.map(x => `<label><input type="checkbox" data-r="${esc(r.id)}" data-p="${esc(x.name)}" ${yes(x.present) ? 'checked' : ''}>${esc(x.name)}</label>`).join('')}
+      <button class="btn ghost" type="button" data-copy="${esc(r.id)}" style="width:100%;margin-top:10px">複製成 LINE 接龍</button><div class="tag" id="cp-${esc(r.id)}"></div>
+      <details class="imp"><summary>從 LINE 接龍匯入名單</summary>
+        <textarea id="imp-${esc(r.id)}" placeholder="把 LINE 群組裡的接龍整段貼上，App 會自動辨識年繳、雙月、單次組和備註"></textarea>
+        <button class="btn" type="button" data-imp="${esc(r.id)}" style="width:100%">匯入</button></details>
+    </div></article>`;
+  }).join('') : '<div class="note">接下來還沒有排團練。</div>';
+};
+const parseLine = txt => {
+  const out = []; let pl = null;
+  txt.split(/\r?\n/).forEach(raw => { const l = raw.trim(); if (!l) return;
+    if (/【.*年繳/.test(l)) pl = '年繳'; else if (/【.*雙月/.test(l)) pl = '雙月'; else if (/【.*單次/.test(l)) pl = '單次';
+    else if (pl) { const m = l.match(/^\d+\s*[.、．]\s*(.*)$/); if (!m) return; let body = m[1].trim(); if (!body) return;
+      let note = ''; const nn = body.match(/[（(]([^）)]*)[）)]\s*$/); if (nn) { note = nn[1].replace(/[🙏🏻]/gu, '').trim(); body = body.slice(0, nn.index).trim(); }
+      note = note.replace(/社員/, '').trim(); if (body) out.push({ name: body, plan: pl, note }); } });
+  return out;
+};
+const findDuty = k => { const [sid, job] = k.split('|'); return (D.duty || []).find(d => d.sid === sid && d.job === job); };
+$('#runs').addEventListener('click', async e => {
+  const t = e.target, g = a => t.closest(`[data-${a}]`); let b;
+  if (g('gojoin')) { location.hash = 'home'; setTimeout(() => { const r = document.querySelector('[name=who][value=gobi]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles:true })); $('#trial').scrollIntoView({ behavior:'smooth' }); }, 150); return; }
+  if (b = g('out')) { const sid = b.dataset.out; act('unsignup', { sid, name: me }, () => D.signups = D.signups.filter(x => !(x.sid === sid && x.name === me)), '已取消報名'); return; }
+  if (b = g('copy')) { const r = D.sessions.find(x => x.id === b.dataset.copy), m = $('#cp-' + CSS.escape(r.id)); navigator.clipboard.writeText(lineText(r)).then(() => m.textContent = '已複製，可直接貼到 LINE 群組', () => m.textContent = '無法自動複製，請長按選取'); return; }
+  if (b = g('imp')) { const sid = b.dataset.imp, list = parseLine(document.getElementById('imp-' + sid).value);
+    if (!list.length) { toast('沒有辨識到名單，請確認有貼到【年繳組】【雙月繳組】【單次繳交組】的標題', 1); return; }
+    const have = joinedOf(sid).map(x => x.name), add = list.filter(x => !have.includes(x.name));
+    const nw = add.filter(x => !member(x.name)).length;
+    act('importLine', { sid, list }, () => add.forEach(x => D.signups.push({ sid, name: x.name, plan: x.plan, note: x.note, isNew: member(x.name) ? '' : 'Y', at: stamp() })), `新增 ${add.length} 人${list.length - add.length ? `，${list.length - add.length} 人已在名單` : ''}${nw ? `，${nw} 人不在名冊（標為新朋友）` : ''}`); return; }
+  if (b = g('lv')) { asking = b.dataset.lv; drawRuns(); return; }
+  if (g('x')) { asking = null; drawRuns(); return; }
+  if (b = g('back')) { const d = findDuty(b.dataset.back); act('dutyLeave', { sid: d.sid, job: d.job, off: '' }, () => { d.off = ''; d.cover = ''; }, '已取消請假'); return; }
+  if (b = g('cover')) { if (!needMe()) return; const d = findDuty(b.dataset.cover); act('dutyCover', { sid: d.sid, job: d.job, cover: me }, () => d.cover = me, '謝謝你代班！'); return; }
+  if (b = g('uncover')) { const d = findDuty(b.dataset.uncover); act('dutyCover', { sid: d.sid, job: d.job, cover: '' }, () => d.cover = '', '已取消代班'); }
+});
+$('#runs').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target;
+  if (f.dataset.su) { if (!needMe()) return; const sid = f.dataset.su, note = f.querySelector('[name=note]').value.trim(), m = member(me);
+    act('signup', { sid, name: me, note }, () => D.signups.push({ sid, name: me, plan: (m && m.plan) || '單次', note, gobi: m && m.kind === '戈22' ? 'Y' : '', isNew: m ? '' : 'Y', at: stamp() }), '報名成功！週三見'); return; }
+  if (f.dataset.lf) { const d = findDuty(f.dataset.lf), off = f.querySelector('[name=why]').value; asking = null; act('dutyLeave', { sid: d.sid, job: d.job, off }, () => { d.off = off; d.cover = ''; }, '已請假，等其他幹部代班'); }
+});
+$('#runs').addEventListener('change', e => {
+  const c = e.target; if (!c.dataset) return;
+  const row = sid => D.signups.find(x => x.sid === sid && x.name === c.dataset.p);
+  if (c.dataset.pay) { const x = row(c.dataset.pay); act('pay', { sid: c.dataset.pay, name: c.dataset.p, value: c.checked }, () => x.paid = c.checked ? 'Y' : ''); }
+  else if (c.dataset.r) { const x = row(c.dataset.r); act('checkin', { sid: c.dataset.r, name: c.dataset.p, value: c.checked }, () => x.present = c.checked ? 'Y' : ''); }
+});
+
+/* 團練紀錄 */
+const drawLogs = () => {
+  const past = (D.sessions || []).filter(s => s.kind !== '戈22' && pd(s.date) && pd(s.date) < today).sort((a, b) => pd(b.date) - pd(a.date)).slice(0, 12);
+  $('#logs').innerHTML = past.length ? past.map(s => { const J = joinedOf(s.id), pres = J.filter(x => yes(x.present)).length;
+    return `<div class="log"><div class="cover"><b class="num">${pres || J.length}</b>${pres ? '人出席' : '人報名'}</div>
+    <div><span class="tag">${md(s.date)}（${wd(s.date).slice(1)}）</span><h3>${esc(s.title)}</h3>
+    ${s.guestName ? `<p>豆花講堂：${esc(s.guestName)}</p>` : ''}${s.album ? `<p>LINE 相簿：「${esc(s.album)}」</p>` : ''}</div></div>`; }).join('') : '<div class="tag">還沒有團練紀錄。</div>';
+};
+
+/* 賽事組隊 */
+const drawTeams = () => {
+  const S = D.teamSignups || [];
+  $('#teams').innerHTML = (D.teams || []).map(t => { const quota = { 男: +t.male || null, 女: +t.female || null };
+    return `<article class="card"><h3 style="margin-top:0">${esc(t.title)}</h3><div class="tag">${esc(t.desc)}</div><div class="slots">${['男','女'].map(gd => {
+      const L = S.filter(x => x.tid === t.id && x.gender === gd), n = L.length, q = quota[gd], on = L.some(x => x.name === me), full = q && n >= q && !on;
+      return `<div class="slot"><div class="tag">${gd}子</div><b class="num">${n}${q ? ` / ${q}` : ''}</b>
+        ${q ? `<div class="bar"><i style="width:${Math.min(100, n / q * 100)}%"></i></div>` : '<div class="tag">名額待公告</div>'}
+        ${q && n < q ? `<div class="tag">還缺 ${q - n} 位</div>` : q ? '<div class="full">已額滿，可登記備取</div>' : ''}
+        <button class="btn ${on ? 'done' : ''}" data-t="${esc(t.id)}" data-g="${gd}" style="margin-top:6px">${on ? '已登記 ✓' : full ? '登記備取' : '我想參加'}</button>
+        <div class="names">${L.map(x => esc(x.name)).join('、') || '尚無'}</div></div>`; }).join('')}</div></article>`; }).join('') || '<div class="tag">目前沒有組隊中的賽事。</div>';
+};
+$('#teams').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b || !needMe()) return;
+  const tid = b.dataset.t, gd = b.dataset.g, on = (D.teamSignups || []).some(x => x.tid === tid && x.name === me && x.gender === gd);
+  act('teamJoin', { tid, name: me, gender: on ? '' : gd }, () => { D.teamSignups = (D.teamSignups || []).filter(x => !(x.tid === tid && x.name === me)); if (!on) D.teamSignups.push({ tid, name: me, gender: gd }); }, on ? '已取消登記' : '已登記，戈壁長會跟你聯絡'); });
+
+/* ═══════════════ 課表 ═══════════════ */
+let wk = null, tab = null;
+const toSec = v => { v = String(v).trim().replace(/[：'’″"]/g, ':').replace(/[.,，。]/g, ':'); let m = v.match(/^(\d{1,2}):(\d{1,2})$/); if (!m) { const d = v.match(/^(\d)(\d{2})$/); if (d) m = [0, d[1], d[2]]; } if (!m || +m[2] > 59) return null; return (+m[1]) * 60 + (+m[2]); };
+const toPace = x => `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, '0')}`;
+const weeks = () => { const W = []; (D.plan || []).forEach(r => { let w = W.find(x => x.wid === r.wid); if (!w) W.push(w = { wid: r.wid, label: r.label, title: r.title, intro: r.intro, tabs: [] }); let t = w.tabs.find(x => x.name === r.tab); if (!t) w.tabs.push(t = { name: r.tab, sub: r.sub, rows: [] }); t.rows.push(r); }); return W; };
+['pm','ph'].forEach(id => { const v = store.get('99' + id); if (v) $('#' + id).value = v; $('#' + id).addEventListener('input', e => { store.set('99' + id, e.target.value); drawPlan(); }); });
+const drawPlan = () => {
+  const W = weeks(); if (!W.length) { $('#weeks').innerHTML = ''; $('#sheet').innerHTML = '<div class="note">本週課表還沒發布。</div>'; $('#grp').innerHTML = ''; $('#plan').innerHTML = ''; return; }
+  if (!W.find(w => w.wid === wk)) wk = W[W.length - 1].wid;
+  const w = W.find(x => x.wid === wk); if (!w.tabs.find(t => t.name === tab)) tab = w.tabs[0].name;
+  $('#weeks').innerHTML = W.map(x => `<button data-w="${esc(x.wid)}" aria-pressed="${x.wid === wk}">${esc(x.label)}</button>`).join('');
+  $('#sheet').innerHTML = `<div class="sheet"><div class="slash"></div><div class="tag">${esc(w.label)} 訓練建議</div><h3>${esc(w.title)}</h3><p>${esc(w.intro)}</p></div>`;
+  $('#grp').innerHTML = w.tabs.length > 1 ? w.tabs.map(t => `<button data-g="${esc(t.name)}" aria-pressed="${t.name === tab}">${esc(t.name)}</button>`).join('') : '';
+  const T = w.tabs.find(t => t.name === tab), pace = { 半馬: toSec($('#ph').value), 全馬: toSec($('#pm').value) };
+  const segKm = r => +r.km || ((+r.reps || 0) * (+r.repM || 0) / 1000) || 0;
+  const total = T.rows.reduce((s, r) => s + segKm(r), 0);
+  const bars = T.rows.filter(r => segKm(r));
+  $('#plan').innerHTML = `${total ? `<div class="dist"><b class="num">${+total.toFixed(1)}K</b><span class="tag">${T.sub ? esc(T.sub) + '｜' : ''}${esc(T.name)}</span></div>
+    <div class="segs">${bars.map((r, i) => `<div class="seg s${i % 2}" style="flex:${segKm(r)}">${+segKm(r).toFixed(1)}K</div>`).join('')}</div>` : `<div class="dist"><span class="tag">${esc(T.name)}${T.sub ? '｜' + esc(T.sub) : ''}</span></div>`}
+    <div class="legend">${T.rows.map((r, i) => { const b = pace[r.base]; const p = b != null && r.base ? b + (+r.add || 0) : null;
+      const rep = p != null && +r.repM ? toPace(p * (+r.repM) / 1000) : '';
+      const detail = [r.base && r.base !== '無' ? (+r.add ? `${r.base}配速 ${+r.add > 0 ? '+' : '−'}${Math.abs(+r.add)} 秒` : `${r.base}配速`) : '', r.sets, r.rest, r.note].filter(Boolean).join('｜');
+      return `<div class="lg"><i style="background:${i % 2 ? 'var(--or)' : 'var(--navy)'}"></i><div><b>${esc(r.seg)}</b><small>${esc(detail)}</small>${rep ? `<small>每趟 ${+r.repM}m 目標約 ${rep}</small>` : ''}</div><span class="pace num">${p != null ? toPace(p) + '<small style="display:inline;font-family:Noto Sans TC;font-style:normal"> /km</small>' : ''}</span></div>`; }).join('')}</div>`;
+};
+$('#weeks').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) { wk = b.dataset.w; tab = null; drawPlan(); } });
+$('#grp').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { tab = b.dataset.g; drawPlan(); } });
+
+/* ═══════════════ 會費 ═══════════════ */
+let fl = 'all';
+const due = m => m.type === '新社員' ? 3500 : 2000;
+const trainFee = p => /年/.test(p) ? '年繳 $6,000（早鳥 $5,700）' : /雙|月/.test(p) ? '雙月 $1,000' : '單次 $200';
+const drawFees = () => {
+  const m = member(me);
+  $('#me').innerHTML = !me ? `<b>還不知道你是誰</b><div class="row"><button class="btn" type="button" id="me-pick">選擇我是誰</button></div>`
+    : !m ? `<b>${esc(me)}</b><div class="tag">名冊裡還沒有你，入社後財務長會幫你建檔。</div>`
+    : `<b>${esc(me)}</b><div class="row"><span>會籍｜${esc(m.type || '續會')} $${fmt(due(m))}</span>${staff || m.feePaid !== undefined ? `<span class="pill ${yes(m.feePaid) ? 'y' : 'n'}">${yes(m.feePaid) ? '已繳' : '未繳'}</span>` : '<span class="tag">繳費狀態請問財務長</span>'}</div>
+       <div class="row"><span>訓練費｜${trainFee(m.plan)}</span>${m.trainPaid !== undefined ? `<span class="pill ${yes(m.trainPaid) ? 'y' : 'n'}">${yes(m.trainPaid) ? '已繳' : '未繳'}</span>` : ''}</div>`;
+  if (!staff) return;
+  const M = D.members || [], total = M.reduce((s, x) => s + due(x), 0), got = M.filter(x => yes(x.feePaid)).reduce((s, x) => s + due(x), 0), unpaid = M.filter(x => !yes(x.feePaid)).length;
+  $('#f-amt').textContent = '$' + fmt(got); $('#f-bar').style.width = (total ? got / total * 100 : 0) + '%';
+  $('#f-txt').textContent = `應收 $${fmt(total)}｜還有 ${unpaid} 人未繳會籍費`;
+  $('#flt').innerHTML = [['all','全部'],['n','未繳'],['y','已繳']].map(([k, v]) => `<button data-f="${k}" aria-pressed="${k === fl}">${v}</button>`).join('');
+  $('#mems').innerHTML = M.filter(x => fl === 'all' || (fl === 'y') === yes(x.feePaid)).map(x => `<div class="mem"><div><b>${esc(x.name)}</b>${x.real ? ` <span class="tag">${esc(x.real)}</span>` : ''}<div class="tag">${esc(x.type || '會籍未填')} $${fmt(due(x))}｜訓練費 ${esc(x.plan || '未填')}${x.cls ? '｜' + esc(x.cls) : ''}</div></div>
+    <span style="display:flex;gap:4px"><button class="pill ${yes(x.feePaid) ? 'y' : 'n'}" data-fee="feePaid" data-m="${esc(x.name)}">會籍${yes(x.feePaid) ? '已繳' : '未繳'}</button><button class="pill ${yes(x.trainPaid) ? 'y' : 'n'}" data-fee="trainPaid" data-m="${esc(x.name)}">訓練${yes(x.trainPaid) ? '已繳' : '未繳'}</button></span></div>`).join('');
+};
+$('#v-fees').addEventListener('click', e => {
+  if (e.target.id === 'me-pick') { openWho(); return; }
+  const f = e.target.closest('[data-f]'); if (f) { fl = f.dataset.f; drawFees(); return; }
+  const b = e.target.closest('[data-fee]'); if (!b) return; const x = member(b.dataset.m), k = b.dataset.fee, v = !yes(x[k]);
+  act('feeToggle', { name: x.name, field: k, value: v }, () => x[k] = v ? 'Y' : '');
+});
+
+/* ═══════════════ 好物 ═══════════════ */
+let vc = '全部';
+const drawShop = () => {
+  $('#mc-name').textContent = me || '請先選擇我是誰';
+  const S = D.shop || [], cats = ['全部', ...new Set(S.map(s => s.type === '特約廠商' ? s.cat : '學長姐品牌').filter(Boolean))];
+  if (!cats.includes(vc)) vc = '全部';
+  $('#cats').innerHTML = cats.map(c => `<button data-c="${esc(c)}" aria-pressed="${c === vc}">${esc(c)}</button>`).join('');
+  const order = { '本屆贊助': 0, '學長姐品牌': 1, '特約廠商': 2 };
+  const list = S.filter(s => vc === '全部' || (s.type === '特約廠商' ? s.cat : '學長姐品牌') === vc).sort((a, b) => (order[a.type] ?? 3) - (order[b.type] ?? 3));
+  $('#vendors').innerHTML = list.map(v => `<article class="vd ${v.type === '本屆贊助' ? 'sp' : ''}"><span class="sptag" style="background:${v.type === '本屆贊助' ? 'var(--or)' : v.type === '學長姐品牌' ? 'var(--navy)' : '#6b7486'}">${esc(v.type)}</span>
+    <div class="cat">${esc(v.ind || v.cat)}</div><h3>${esc(v.name)}</h3>
+    ${v.by ? `<div class="who2"><span class="gav num" style="width:36px;height:36px;font-size:16px">${esc(v.by[0])}</span><span><b>${esc(v.by)}</b>${v.rel ? `<small>${/豆花講堂/.test(v.rel) ? `<a href="#douhua">${esc(v.rel)}</a>` : esc(v.rel)}</small>` : ''}</span></div>` : ''}
+    ${v.offer ? `<div class="offer"><b class="num">${esc(v.offer)}</b><span>${esc(v.offerNote || '社員專屬')}</span></div>` : ''}
+    <p>${esc(v.desc)}</p>${v.use ? `<div class="meta">使用方式：${esc(v.use)}</div>` : ''}
+    ${String(v.addr || '').split(/\n/).filter(Boolean).map(a => `<div class="meta">${v.tel ? '地址：' : ''}${esc(a)}</div>`).join('')}${v.tel ? `<div class="meta">電話：${esc(v.tel)}</div>` : ''}
+    ${v.video ? `<a class="lnk" href="${esc(v.video)}" target="_blank" rel="noopener" style="padding:0;display:inline-block;margin:4px 0">${esc(v.videoText || '看影片')} →</a>` : ''}
+    ${v.url ? `<a class="btn ghost" href="${esc(v.url)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px">${esc(v.urlText || '前往官網')}</a>` : ''}
+    ${v.staffNote ? `<div class="meta staffonly" style="margin-top:6px">幹部備註：${esc(v.staffNote)}</div>` : ''}</article>`).join('') || '<div class="tag">這一類還沒有合作廠商。</div>';
+  const n = t => S.filter(s => s.type === t).length;
+  $('#sp-amt').textContent = S.length + ' 家';
+  $('#sp-txt').textContent = `本屆贊助 ${n('本屆贊助')}｜學長姐品牌 ${n('學長姐品牌')}｜特約廠商 ${n('特約廠商')}`;
+};
+$('#cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { vc = b.dataset.c; drawShop(); } });
+
+/* ═══════════════ 公告 ═══════════════ */
+const sortedPosts = () => [...(D.posts || [])].sort((a, b) => (yes(b.pin) - yes(a.pin)) || String(b.date).localeCompare(String(a.date)));
+const drawDot = () => { const p = sortedPosts()[0]; $('#dot').classList.toggle('off', !p || p.id === seenPost); };
+const drawPosts = () => {
+  const P = sortedPosts(), p0 = P[0];
+  $('#pin').hidden = !p0;
+  if (p0) { const n = p0.due ? daysTo(p0.due) : null; $('#pin').innerHTML = `<b>${esc(p0.title)}</b><span>${n != null && n >= 0 ? `${md(p0.due)} 截止｜` : ''}點我看公告</span>`; }
+  $('#posts').innerHTML = P.map(p => { const n = p.due ? daysTo(p.due) : null;
+    const facts = [['時間', p.time], ['地點', p.place], ['費用', p.fee], ['繳費', p.pay]].filter(x => x[1]);
+    return `<article class="post"><div class="hd"><div class="tag">${esc(p.tag || '公告')}｜${md(p.date)} 發布</div><h3>${esc(p.title)}</h3></div><div class="bd">
+      ${p.intro ? `<p style="white-space:pre-wrap">${esc(p.intro)}</p>` : ''}
+      ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${esc(v)}${k === '地點' ? `<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(v).split(/[（(]/)[0].split('｜').pop())}" target="_blank" rel="noopener">開啟地圖</a>` : ''}</dd></div>`).join('')}</dl>` : ''}
+      ${n != null ? `<div class="due">${n >= 0 ? `<span>報名截止還有</span><b class="num">${n}</b><span>天｜${md(p.due)}</span>` : `<span>已截止｜${md(p.due)}</span>`}</div>` : ''}
+      ${p.outro ? `<p>${esc(p.outro)}</p>` : ''}
+      ${p.link ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText || '開啟連結')}</a>` : ''}</div></article>`; }).join('') || '<div class="tag">目前沒有公告。</div>';
+  drawDot();
+};
+$('#compose').addEventListener('submit', e => { e.preventDefault(); const title = $('#c-title').value.trim(), intro = $('#c-body').value.trim(); if (!title || !intro) return;
+  const d = new Date(), date = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  act('postAdd', { title, intro }, () => D.posts.push({ id: 'n' + Date.now(), date, tag: '公告', title, intro }), '公告已發布'); e.target.reset(); });
+
+/* ═══════════════ 99之光 ═══════════════ */
+const AW = { 卓越: { n:'卓越之光', d:'正式賽事總排名獲獎', v:500, c:'#f07c1a' }, 競技: { n:'競技之光', d:'正式賽事分組排名獲獎', v:300, c:'#2a5bd7' }, 突破: { n:'突破之光', d:'首半馬、首全馬、首超馬、首鐵人完賽', v:0, c:'#c98a3c' }, 團隊: { n:'團隊之光', d:'得獎且頒獎照穿九九社社服', v:100, c:'#4a5f8f' } };
+$('#awards').innerHTML = Object.values(AW).map(a => `<div class="aw" style="--c:${a.c}"><b>${a.n}</b><span class="num">${a.v ? (a.n === '團隊之光' ? '加碼 ' : '') + '$' + a.v : '公開表揚'}</span><span>${a.d}${a.v ? '' : '＋豆花認養權'}</span></div>`).join('');
+const awKey = s => /卓越|總/.test(s) ? '卓越' : /競技|分組/.test(s) ? '競技' : '突破';
+const prize = h => { const k = awKey(h.award); return k === '突破' ? 0 : AW[k].v + (yes(h.shirt) ? 100 : 0); };
+const drawHonors = () => {
+  const H = (D.honors || []).filter(h => staff || h.status === '已頒').sort((a, b) => (a.status === '待頒') - (b.status === '待頒') || String(b.at || b.date).localeCompare(String(a.at || a.date)));
+  $('#honors').innerHTML = H.map(h => { const k = awKey(h.award), a = AW[k]; return `<div class="hon"><div class="medal" style="--c:${a.c}">${k}</div><div>
+    <h4>${esc(h.name)}｜${a.n}${yes(h.shirt) ? ' ＋ 團隊之光' : ''} ${h.status === '待頒' ? '<span class="pend">待頒獎</span>' : ''}</h4>
+    <p>${esc(h.race)}${h.date ? `（${esc(h.date)}）` : ''}｜${esc(h.rank)}${h.time ? '｜' + esc(h.time) : ''}</p>
+    ${staff ? `<p>${prize(h) ? '獎金 $' + prize(h) : '公開表揚＋豆花認養權'}${h.pay ? '｜' + esc(h.pay) : ''}${h.fb ? `｜<a href="${esc(h.fb)}" target="_blank" rel="noopener">FB 貼文</a>` : ''}${h.photo ? `｜<a href="${esc(h.photo)}" target="_blank" rel="noopener">照片</a>` : ''} ${h.status === '待頒' ? `<button class="btn sm" data-award="${esc(h.id)}">已在豆花時間頒獎</button>` : ''}</p>` : ''}</div></div>`; }).join('') || '<div class="tag">還沒有人登上榮耀榜，第一個會是你嗎？</div>';
+  const A = D.honors || [], paid = A.filter(h => h.status === '已頒').reduce((s, h) => s + prize(h), 0), pend = A.filter(h => h.status === '待頒').reduce((s, h) => s + prize(h), 0);
+  $('#g-amt').textContent = '$' + fmt(paid); $('#g-txt').textContent = `已頒發｜待頒 $${fmt(pend)}｜共 ${A.length} 筆榮耀`;
+};
+const gSum = () => { const k = $('#g-type').value, first = k === '突破'; $('#g-rank-l').hidden = first; $('#g-first-l').hidden = !first; $('#g-shirt-l').hidden = first;
+  const v = first ? 0 : AW[k].v + ($('#g-shirt').checked ? 100 : 0); $('#g-sum').textContent = first ? '突破之光：公開表揚，並可認養一週豆花講堂的豆花' : `預計獎金 $${v}（${AW[k].n} $${AW[k].v}${$('#g-shirt').checked ? '＋團隊之光 $100' : ''}）`; };
+['#g-type', '#g-shirt'].forEach(i => $(i).addEventListener('change', gSum));
+const shrink = file => new Promise((res, rej) => { const img = new Image(), url = URL.createObjectURL(file); img.onload = () => { const s = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = img.width * s; c.height = img.height * s; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82).split(',')[1]); }; img.onerror = rej; img.src = url; });
+$('#gform').addEventListener('submit', async e => {
+  e.preventDefault(); if (!needMe()) return; const k = $('#g-type').value, f = $('#g-pic').files[0];
+  let photo = null; if (f) { try { photo = { data: await shrink(f), type: 'image/jpeg' }; } catch (err) { toast('照片讀取失敗，請換一張', 1); return; } }
+  const rec = { name: me, race: $('#g-race').value.trim(), date: $('#g-date').value.trim(), award: AW[k].n, rank: k === '突破' ? $('#g-first').value : $('#g-rank').value.trim(), time: $('#g-time').value.trim(), shirt: k !== '突破' && $('#g-shirt').checked, pay: $('#g-pay').value, fb: $('#g-fb').value.trim() };
+  const ok = await act('honorAdd', Object.assign({}, rec, { photo }), () => D.honors.push(Object.assign({}, rec, { id: 'n' + Date.now(), shirt: rec.shirt ? 'Y' : '', status: '待頒', at: stamp() })), '已送出，公關長確認後會在豆花時間頒獎');
+  if (ok) { e.target.reset(); gSum(); }
+});
+$('#honors').addEventListener('click', e => { const b = e.target.closest('[data-award]'); if (!b) return; const h = D.honors.find(x => x.id === b.dataset.award); act('honorDone', { id: h.id }, () => h.status = '已頒', '已頒獎，登上 99榮耀榜'); });
+
+/* ═══════════════ 許願池 ═══════════════ */
+let wt = 'open';
+const plusOf = w => String(w.plus || '').split(/[,，]/).map(s => s.trim()).filter(Boolean);
+const isDone = w => w.status === '已實現';
+const drawWish = () => {
+  const W = D.wishes || [], open = W.filter(w => !isDone(w)); $('#wcount').textContent = open.length;
+  const pos = [[300,60],[220,110],[340,140],[160,55],[260,170],[110,120],[360,80],[190,160]];
+  $('#pondsvg').innerHTML = `<defs><radialGradient id="wg" cx="60%" cy="45%" r="60%"><stop offset="0" stop-color="#25406e"/><stop offset="1" stop-color="#13233f"/></radialGradient></defs><rect width="400" height="210" fill="url(#wg)"/>
+    ${[60,95,130].map((r, i) => `<ellipse cx="270" cy="110" rx="${r * 1.5}" ry="${r * .55}" fill="none" stroke="#f8dcc0" stroke-opacity="${.22 - i * .06}" stroke-width="2"/>`).join('')}
+    ${open.slice(0, 8).map((w, i) => { const [x, y] = pos[i], r = 10 + Math.min(plusOf(w).length, 6) * 1.6; return `<g class="coin" style="animation-delay:${i * .4}s"><ellipse cx="${x}" cy="${y + r * .55}" rx="${r}" ry="${r * .28}" fill="#000" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="#f07c1a"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .35}" fill="#ffb56b" opacity=".8"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#13233f" font-family="Barlow Condensed">99</text></g>`; }).join('')}`;
+  $('#wtabs').innerHTML = [['open', `許願中 ${open.length}`], ['done', `已實現 ${W.length - open.length}`]].map(([k, v]) => `<button data-wt="${k}" aria-pressed="${k === wt}">${v}</button>`).join('');
+  const list = W.filter(w => wt === 'done' ? isDone(w) : !isDone(w)).sort((a, b) => plusOf(b).length - plusOf(a).length);
+  $('#wishes').innerHTML = list.map(w => { const P = plusOf(w), on = P.includes(me); return `<div class="wish ${isDone(w) ? 'done' : ''}"><span class="ty">${esc(w.type)}</span><p>${esc(w.text)}</p>
+    <div class="row"><span class="tag">${w.by ? esc(w.by) + ' 許的願' : '匿名'}${w.result ? '｜' + esc(w.result) : ''}</span>${w.status === '已排入' ? '<span class="pend">已排入活動</span>' : ''}
+    <span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${isDone(w) ? '' : `<button class="plus" data-plus="${esc(w.id)}" aria-pressed="${on}">${on ? '✓ 我也想' : '我也想'} ${P.length}</button>`}
+    <select class="staffonly" data-ws="${esc(w.id)}" aria-label="願望狀態" style="font-size:14px;border-radius:8px;border:1px solid var(--line);background:var(--app);min-height:34px">${['許願中','已排入','已實現'].map(s => `<option ${s === (w.status || '許願中') ? 'selected' : ''}>${s}</option>`).join('')}</select></span></div></div>`; }).join('') || '<div class="tag" style="margin-top:12px">還沒有願望，投下第一枚硬幣吧！</div>';
+};
+$('#wtabs').addEventListener('click', e => { const b = e.target.closest('[data-wt]'); if (b) { wt = b.dataset.wt; drawWish(); } });
+$('#wishes').addEventListener('click', e => { const b = e.target.closest('[data-plus]'); if (!b || !needMe()) return; const w = D.wishes.find(x => x.id === b.dataset.plus);
+  act('wishPlus', { id: w.id, name: me }, () => { const P = plusOf(w), i = P.indexOf(me); i < 0 ? P.push(me) : P.splice(i, 1); w.plus = P.join(','); }); });
+$('#wishes').addEventListener('change', e => { const s = e.target.closest('[data-ws]'); if (!s) return; const w = D.wishes.find(x => x.id === s.dataset.ws), result = w.result || '';
+  act('wishStatus', { id: w.id, status: s.value, result }, () => { w.status = s.value; w.result = result; }, '願望狀態已更新'); });
+$('#wform').addEventListener('submit', e => { e.preventDefault(); const text = $('#w-text').value.trim(); if (!text) return; const anon = $('#w-anon').checked; if (!anon && !needMe()) return;
+  const rec = { type: $('#w-type').value, text, anon, name: me };
+  act('wishAdd', rec, () => D.wishes.push({ id: 'n' + Date.now(), type: rec.type, text, by: anon ? '' : me, plus: '', status: '許願中', at: stamp() }), '願望已投進許願池'); wt = 'open'; e.target.reset(); });
+
+/* ═══════════════ 豆花講堂 ═══════════════ */
+const THEMES = { 身體: { d:'運動科學・健康・傷痛預防', c:'#2a5bd7' }, 營養: { d:'日常飲食・運動補給', c:'#c98a3c' }, 故事: { d:'馬拉松・戈壁・超馬・鐵人', c:'#f07c1a' }, 經營: { d:'產業新知・企業管理・人生經驗', c:'#13233f' } };
+const thKey = s => Object.keys(THEMES).find(k => String(s || '').includes(k)) || '故事';
+const tt = s => { const k = thKey(s); return `<span class="ttag" style="--c:${THEMES[k].c}">跑者${k}</span>`; };
+$('#themes').innerHTML = Object.entries(THEMES).map(([k, t]) => `<div class="th" style="--c:${t.c}"><b>跑者${k}</b><span>${t.d}</span></div>`).join('');
+let dAsk = null;
+const drawDouhua = () => {
+  const W = (D.douhua || []).filter(w => pd(w.date) && pd(w.date) >= today).sort((a, b) => pd(a.date) - pd(b.date)).slice(0, 6);
+  $('#dweeks').innerHTML = W.map(w => { const mineS = w.speaker && w.speaker === me, mineB = w.bean && w.bean === me;
+    const spk = w.speaker ? `<b>${esc(w.speaker)}</b> ${tt(w.theme)}<span class="tag" style="flex-basis:100%">${esc(w.topic)}</span>${mineS ? `<button class="lnk" data-uspk="${esc(w.date)}">取消</button>` : ''}`
+      : dAsk === w.date ? `<form class="spk" data-fspk="${esc(w.date)}" style="flex-basis:100%"><select name="k" aria-label="分享主題">${Object.keys(THEMES).map(k => `<option value="${k}">跑者${k}</option>`).join('')}</select><input name="t" placeholder="想分享的題目" aria-label="分享題目" required><div class="row" style="margin:0"><button class="btn sm" type="submit">送出</button><button class="lnk" type="button" data-dx="1">取消</button></div></form>`
+      : `<span class="tag">還沒有講者</span><button class="btn sm" data-spk="${esc(w.date)}">我來分享</button>`;
+    const bean = w.bean ? `<b>${esc(w.bean)}</b> 認養${mineB ? ` <button class="lnk" data-ubean="${esc(w.date)}">取消</button>` : ''}` : `<span class="tag">還沒人認養</span><button class="btn sm ghost" data-bean="${esc(w.date)}" style="border-width:2px">我來認養</button>`;
+    return `<div class="wk"><div class="hd"><b class="num">${md(w.date)}</b><span class="tag">${wd(w.date)} 20:40–20:50</span></div><div class="slot2"><span class="k">講者</span><span class="v">${spk}</span></div><div class="slot2"><span class="k">豆花</span><span class="v">${bean}</span></div></div>`; }).join('') || '<div class="tag">還沒有排定日期。</div>';
+  const T = [...(D.talks || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  $('#talks').innerHTML = T.map(t => `<div class="ev"><b class="num">${md(t.date)}</b><span><b style="font-size:16px;color:var(--ink);font-style:normal;font-family:inherit;white-space:normal">${esc(t.speaker)}</b> ${tt(t.theme)}<small>${esc(t.desc)}</small></span></div>`).join('') || '<div class="tag">還沒有講堂紀錄。</div>';
+};
+const dw = d => D.douhua.find(x => x.date === d);
+$('#dweeks').addEventListener('click', e => { const t = e.target, g = a => t.closest(`[data-${a}]`); let b;
+  if (b = g('spk')) { if (!needMe()) return; dAsk = b.dataset.spk; drawDouhua(); return; }
+  if (g('dx')) { dAsk = null; drawDouhua(); return; }
+  if (b = g('uspk')) { const w = dw(b.dataset.uspk); act('douhuaSpeak', { date: w.date, name: me, cancel: true }, () => { w.speaker = ''; w.theme = ''; w.topic = ''; }, '已取消'); return; }
+  if (b = g('bean')) { if (!needMe()) return; const w = dw(b.dataset.bean); act('douhuaBean', { date: w.date, name: me }, () => w.bean = me, '謝謝你認養豆花！'); return; }
+  if (b = g('ubean')) { const w = dw(b.dataset.ubean); act('douhuaBean', { date: w.date, name: me, cancel: true }, () => w.bean = '', '已取消認養'); } });
+$('#dweeks').addEventListener('submit', e => { e.preventDefault(); const f = e.target, w = dw(f.dataset.fspk), theme = f.querySelector('[name=k]').value, topic = f.querySelector('[name=t]').value.trim(); dAsk = null;
+  act('douhuaSpeak', { date: w.date, name: me, theme, topic }, () => { w.speaker = me; w.theme = theme; w.topic = topic; }, '謝謝你！幹部會跟你確認細節'); });
+
+/* ═══════════════ 時光膠囊 ═══════════════ */
+const drawCap = () => {
+  const c = D.capsule || { count: 0, share: 0 }; $('#cap-n').textContent = `${c.count || 0} 封｜${c.share || 0} 人願意分享`;
+  const sealed = me && store.get('99cap-' + me), left = daysTo('2027-12-24');
+  if (sealed) { $('#cap-body').innerHTML = `<div class="env"><div class="seal num">99</div><div class="to">致 一年後的${esc(me)}</div></div>
+    <div class="cd"><b class="num">${Math.max(0, left)}</b><div class="tag">天後開封｜2027/12/24 尾牙</div></div>
+    <div class="note" style="text-align:center">信已經寄到你的信箱，標題是「2027/12/24 尾牙再打開」。後台沒有保存信的內容，所以連幹部也看不到。開封日當天，我們會再寄一封提醒信給你。</div>`; return; }
+  $('#cap-body').innerHTML = `<form class="form capf" id="capf" style="margin-top:14px">
+    <label>年度夢想賽事<input id="c-race" placeholder="例如：臺北馬、戈壁挑戰賽、初鐵"></label>
+    <label>年度運動目標<input id="c-goal" placeholder="例如：全馬破四、全年跑量 1,000 公里"></label>
+    <label>想養成的習慣<input id="c-habit" placeholder="例如：每週運動三次"></label>
+    <label>給自己的一句話<input id="c-line" placeholder="例如：不求最快，只求持續"></label>
+    <label>寫給一年後的自己<textarea id="c-text" required placeholder="一年後的你，現在過得好嗎？"></textarea></label>
+    <label>你的 Email<input id="c-mail" type="email" required autocomplete="email" placeholder="信會寄到這裡，2027/12/24 再打開"></label>
+    <label class="chk"><input type="checkbox" id="c-share">願意在尾牙開封時公開分享（可以不勾）</label>
+    <button class="btn" type="submit">封存這封信</button>
+    <div class="tag">按下封存後，信會立刻寄到你的信箱，後台不保存內容，連幹部也看不到。每人每年封存一次。</div></form>`;
+};
+$('#cap-body').addEventListener('submit', async e => { e.preventDefault(); if (!needMe()) return;
+  const rec = { name: me, email: $('#c-mail').value.trim(), race: $('#c-race').value.trim(), goal: $('#c-goal').value.trim(), habit: $('#c-habit').value.trim(), line: $('#c-line').value.trim(), text: $('#c-text').value.trim(), share: $('#c-share').checked };
+  const ok = await act('capsuleSeal', rec, null, '信已封存，寄到你的信箱了');
+  if (ok) { store.set('99cap-' + me, '1'); if (DEMO_MODE) { D.capsule = { count: (D.capsule.count || 0) + 1, share: (D.capsule.share || 0) + (rec.share ? 1 : 0) }; } drawCap(); } });
+
+/* ═══════════════ 名人堂其他區塊 ═══════════════ */
+const drawHall = () => {
+  $('#cal').innerHTML = (D.calendar || []).map(c => `<div class="ev ${yes(c.ok) ? '' : 'tbd'}"><b class="num">${esc(c.when)}</b><span>${esc(c.title)}${c.desc ? `<small>${esc(c.desc)}</small>` : ''}</span></div>`).join('');
+  $('#crew').innerHTML = (D.crew || []).map(c => `<div class="cm"><small>${esc(c.role)}</small><b>${esc(c.name)}</b>${c.duty ? `<small>${esc(c.duty)}</small>` : ''}</div>`).join('');
+  $('#tl').innerHTML = (D.history || []).map(h => `<div class="gen"><b class="num">${esc(h.gen)}</b> <span class="tag">${esc(h.year)}</span><p>${esc(h.text)}</p></div>`).join('');
+  drawRaces();
+};
+const drawRaces = () => { const q = $('#q').value.trim();
+  const rows = [...(D.races || []).map(r => [r.race, r.name, r.time]), ...(D.honors || []).filter(h => h.status === '已頒').map(h => [h.race, h.name, h.time || h.rank])];
+  const r = rows.filter(x => !q || x.join(' ').includes(q));
+  $('#races').innerHTML = r.length ? r.map(x => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td class="r num">${esc(x[2] || '—')}</td></tr>`).join('') : `<tr><td colspan="3" class="tag">${rows.length ? '找不到符合的紀錄' : '還沒有賽事紀錄，登記 99之光後會自動出現在這裡'}</td></tr>`; };
+$('#q').addEventListener('input', drawRaces);
+
+/* ═══════════════ 全部重畫 ═══════════════ */
+const renderAll = () => {
+  D.signups = D.signups || []; D.duty = D.duty || []; D.honors = D.honors || []; D.wishes = D.wishes || []; D.douhua = D.douhua || []; D.posts = D.posts || []; D.teamSignups = D.teamSignups || []; D.capsule = D.capsule && !Array.isArray(D.capsule) ? D.capsule : { count: (D.capsule || []).length, share: (D.capsule || []).filter(c => yes(c.share)).length };
+  $('#demo').hidden = !DEMO_MODE;
+  [drawHome, drawRuns, drawLogs, drawTeams, drawPlan, drawFees, drawShop, drawPosts, drawHonors, drawWish, drawDouhua, drawCap, drawHall].forEach(f => { try { f(); } catch (err) { console.error(f.name, err); } });
+};
+
+gSum(); route(); renderAll(); load();
+if (!me) setTimeout(openWho, 600);
+}
+
+</script>
+</body>
+</html>
