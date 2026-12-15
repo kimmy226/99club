@@ -7,6 +7,11 @@
 <meta name="theme-color" content="#13233f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="九九社">
+<meta name="description" content="政大 EMBA 九九社｜週三 19:00 台北田徑場團練。報名、課表、會費、豆花講堂、99之光都在這裡。">
+<meta property="og:title" content="政大 EMBA 九九社">
+<meta property="og:description" content="週三 19:00 台北田徑場團練。報名、課表、會費、豆花講堂、99之光都在這裡。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kimmy226.github.io/99club/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -66,7 +71,7 @@ h2{font-size:21px;margin:24px 0 10px}
     <button id="r-staff" aria-pressed="false">幹部</button>
   </div></div>
 </header>
-<div class="demo" id="demo" hidden>示範模式：資料不會存檔。部署後在程式第一行填入後台網址就會變成正式版。</div>
+<div class="demo" id="demo" hidden></div>
 <div class="loading" id="loading" hidden>讀取最新資料中…</div>
 <style>
 .chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:4px 10px;font-size:13px;min-height:32px;max-width:7em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -668,7 +673,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 <script>
 {
 /* ═══════════════ 設定：部署後把 Apps Script 網址貼在這裡 ═══════════════ */
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxeZvgWjJvCglJGGhbohEhKtMIHMb8zrYcYXXst3gYhu4krYVZ3ZEOnhswo9EmEN3Oy/exec';
 /* 沒有網址時是「示範模式」：資料只在這支手機上改動，不會存檔 */
 
 const DEMO_MODE = !/^https:\/\/script\.google\.com\//.test(API_URL);
@@ -1120,7 +1125,7 @@ $('#q').addEventListener('input', drawRaces);
 /* ═══════════════ 全部重畫 ═══════════════ */
 const renderAll = () => {
   D.signups = D.signups || []; D.duty = D.duty || []; D.honors = D.honors || []; D.wishes = D.wishes || []; D.douhua = D.douhua || []; D.posts = D.posts || []; D.teamSignups = D.teamSignups || []; D.capsule = D.capsule && !Array.isArray(D.capsule) ? D.capsule : { count: (D.capsule || []).length, share: (D.capsule || []).filter(c => yes(c.share)).length };
-  $('#demo').hidden = !DEMO_MODE;
+  $('#demo').hidden = !DEMO_MODE; if (DEMO_MODE) $('#demo').textContent = '示範模式：資料不會存檔。部署後在程式第一行填入後台網址就會變成正式版。';
   [drawHome, drawRuns, drawLogs, drawTeams, drawPlan, drawFees, drawShop, drawPosts, drawHonors, drawWish, drawDouhua, drawCap, drawHall].forEach(f => { try { f(); } catch (err) { console.error(f.name, err); } });
 };
 
