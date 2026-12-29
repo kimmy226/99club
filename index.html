@@ -713,6 +713,8 @@ const yes = v => /^(y|yes|true|1|是|v|✓)$/i.test(String(v ?? '').trim());
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} } };
 
 let D = JSON.parse(JSON.stringify(SEED));
+let loaded = DEMO_MODE;
+if (!DEMO_MODE) D.members = [];
 let me = store.get('99me') || '';
 let pwd = store.get('99pwd') || '';
 let staff = false;
@@ -742,12 +744,15 @@ const load = async () => {
   try {
     const j = staff && pwd ? await post({ action:'staffAll', pwd }) : await post({ action:'all' });
     D = Object.assign(JSON.parse(JSON.stringify(SEED)), j.data);
+    loaded = true;
   } catch (e) {
     if (e.code === 'AUTH') { setStaff(false); pwd = ''; store.set('99pwd', null); toast('幹部密碼失效，請重新登入', 1); }
     else toast('連線失敗，顯示的可能是舊資料：' + e.message, 1);
   }
   $('#loading').hidden = true;
   renderAll();
+  if (!$('#who').hidden) fillWho();
+  if (!me && !whoShown) openWho();
 };
 /* 每個寫入動作：先在畫面上改（apply），再送後台；後台失敗就重新讀取 */
 const act = async (action, payload, apply, okMsg) => {
@@ -760,11 +765,14 @@ const act = async (action, payload, apply, okMsg) => {
 /* ─── 身分 ─── */
 const member = n => (D.members || []).find(m => m.name === n);
 const needMe = () => { if (me) return true; openWho(); return false; };
-const openWho = () => {
+let whoShown = false;
+const fillWho = () => {
   const names = (D.members || []).map(m => m.name).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-  $('#who-list').innerHTML = names.map(n => `<button type="button" class="nm" data-nm="${esc(n)}">${esc(n)}</button>`).join('') || '<div class="tag">名冊還是空的</div>';
-  $('#who-q').value = ''; $('#who').hidden = false; $('#who-q').focus();
+  $('#who-list').innerHTML = !loaded ? '<div class="tag">名單讀取中，請稍等幾秒…</div>'
+    : names.map(n => `<button type="button" class="nm" data-nm="${esc(n)}">${esc(n)}</button>`).join('') || '<div class="tag">名冊還是空的</div>';
+  const q = $('#who-q').value.trim().toLowerCase(); if (q) document.querySelectorAll('#who-list .nm').forEach(b => b.hidden = !b.dataset.nm.toLowerCase().includes(q));
 };
+const openWho = () => { whoShown = true; $('#who-q').value = ''; fillWho(); $('#who').hidden = false; $('#who-q').focus(); };
 $('#who-q').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('#who-list .nm').forEach(b => b.hidden = q && !b.dataset.nm.toLowerCase().includes(q)); });
 $('#who-list').addEventListener('click', e => { const b = e.target.closest('[data-nm]'); if (!b) return; me = b.dataset.nm; store.set('99me', me); $('#who').hidden = true; renderAll(); toast(`嗨，${me}！`); });
 $('#who-new').onclick = () => { $('#who').hidden = true; location.hash = 'home'; setTimeout(() => $('#trial').scrollIntoView({ behavior:'smooth' }), 150); };
@@ -1212,7 +1220,7 @@ const renderAll = () => {
 };
 
 gSum(); route(); renderAll(); load();
-if (!me) setTimeout(openWho, 600);
+if (!me && DEMO_MODE) setTimeout(openWho, 600);
 }
 
 </script>
