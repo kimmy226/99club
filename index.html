@@ -229,6 +229,8 @@ h2{font-size:21px;margin:24px 0 10px}
   </div>
   <div class="tag" style="margin-top:6px">訓練費含每週三實體課程＋一週線上課表。新社員享毛巾衣＋社團跑衣。</div>
 
+  <div class="joinbox"><b>2027 入社／續會登記</b><span>新社員、舊社員續會都填這份。表單最後會自動算好應繳金額，確認信寄到你的 Email。訓練費年繳早鳥 $5,700，1/27（三）團練結束前繳清。</span><a class="btn" id="join-home" href="https://forms.gle/SZHqC9NpGRCUTWT38" target="_blank" rel="noopener">立即填寫入社／續會登記</a></div>
+
   <h2>來跑一次看看</h2>
   <form class="form" id="trial">
     <label>姓名<input id="t-name" required autocomplete="name"></label>
@@ -393,6 +395,7 @@ h2{font-size:21px;margin:24px 0 10px}
   <h2 style="margin-top:0">會費</h2>
   <div class="note">這裡顯示你的會籍與訓練費方案；繳費狀態由財務長管理，有問題請找財務長。</div>
   <div class="me" id="me"></div>
+  <a class="btn ghost" id="join-fees" href="https://forms.gle/SZHqC9NpGRCUTWT38" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:10px 0 4px">還沒填 2027 入社／續會登記？點這裡</a>
   <div class="staffonly">
     <div class="fee">
       <div class="tag">第11屆會籍費已收</div>
@@ -677,6 +680,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .kbd .bd img{width:100%;border-radius:12px;margin:8px 0;display:block}
 </style>
 <style>.wnav{display:flex;gap:6px;align-items:stretch}.wnav button{flex:none;border:2px solid var(--line);background:none;border-radius:12px;padding:0 10px;min-height:44px;font-size:14px;color:inherit}.wnav button:disabled{opacity:.35}.wsel{flex:1;min-width:0}.wsel select{width:100%;height:100%;min-height:44px;border:2px solid var(--or);border-radius:12px;background:var(--app);color:inherit;font-size:15px;font-weight:700;padding:0 8px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+<style>.joinbox{display:grid;gap:8px;margin:18px 0 6px;padding:16px;border-radius:16px;background:var(--navy);color:#fff}.joinbox b{font-size:18px;color:var(--cream)}.joinbox span{font-size:14px;line-height:1.6;opacity:.9}.joinbox .btn{text-align:center;text-decoration:none;display:block}</style>
 <style>
 .tabs{position:sticky;bottom:0;width:100%;margin-top:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--navy);padding:6px 4px max(8px,env(safe-area-inset-bottom));z-index:9}
 
@@ -795,7 +799,9 @@ const route = () => {
 window.addEventListener('hashchange', route);
 
 /* ═══════════════ 首頁 ═══════════════ */
+const joinUrl = () => { const s = (D.settings || []).find(x => /入社表單/.test(x.key || '')); return (s && /^https?:\/\//.test(s.value)) ? s.value : 'https://forms.gle/SZHqC9NpGRCUTWT38'; };
 const drawHome = () => {
+  ['#join-home', '#join-fees'].forEach(id => { const el = $(id); if (el) el.href = joinUrl(); });
   $('#st-mem').textContent = fmt((D.members || []).length);
   $('#st-run').textContent = fmt((D.sessions || []).filter(s => s.kind !== '戈22' && pd(s.date) && pd(s.date) < today).length);
   $('#st-glory').textContent = fmt((D.honors || []).filter(h => h.status === '已頒').length);
